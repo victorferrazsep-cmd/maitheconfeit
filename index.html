@@ -84,6 +84,7 @@ button{cursor:pointer}
 .notification-history-item time{flex:none;color:var(--muted);font-size:10px}
 .notification-history-item p{margin:5px 0 0;color:var(--text);font-size:11px;line-height:1.4;overflow-wrap:anywhere}
 .notification-history .notification-enable{margin-top:9px}
+.notification-history .notification-test{width:100%;margin-top:8px}
 .config-layout{display:grid;gap:14px;padding:16px}
 .config-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
 .config-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;cursor:pointer}
@@ -434,6 +435,7 @@ tbody tr:hover{background:#f8d4df}
         <div class="notification-history-head"><strong>Últimas notificações</strong><button class="notification-history-close" type="button" aria-label="Fechar notificações" onclick="toggleNotificationHistory(false)">×</button></div>
         <div class="notification-history-list" id="notificationHistoryList"></div>
         <button class="btn small notification-enable" id="enableNotificationsButton" type="button" onclick="enableOrderNotifications()">Ativar notificações</button>
+        <button class="btn small secondary notification-test" id="testNotificationsButton" type="button" onclick="sendTestNotifications()" hidden>Enviar testes neste dispositivo</button>
       </div>
       <button class="icon-btn" title="Configurações" onclick="openSettings()">⚙️</button>
       <button class="icon-btn active" title="Novo lançamento" onclick="openQuick()">🏷️</button>
@@ -800,7 +802,9 @@ function setPushButtonState(active){
   const button=document.getElementById("pushNotificationButton"),flag=document.getElementById("pushStatusFlag");
   orderPushActive=active;
   const enableButton=document.getElementById("enableNotificationsButton");
+  const testButton=document.getElementById("testNotificationsButton");
   if(enableButton)enableButton.hidden=active;
+  if(testButton)testButton.hidden=!active;
   if(!button||!flag)return;
   button.title=active?"Últimas notificações — push ativo":"Últimas notificações";
   button.setAttribute("aria-label",button.title);
@@ -824,6 +828,16 @@ function openNotificationHistoryDatabase(){
     };
     request.onsuccess=()=>resolve(request.result);
     request.onerror=()=>reject(request.error);
+  });
+}
+async function saveLocalNotification(notification){
+  const database=await openNotificationHistoryDatabase();
+  return new Promise((resolve,reject)=>{
+    const transaction=database.transaction("notifications","readwrite");
+    transaction.objectStore("notifications").put(notification);
+    transaction.oncomplete=()=>{database.close();resolve()};
+    transaction.onerror=()=>{database.close();reject(transaction.error)};
+    transaction.onabort=()=>{database.close();reject(transaction.error)};
   });
 }
 async function getRecentNotifications(){
@@ -851,6 +865,33 @@ async function renderNotificationHistory(){
   }catch(error){
     console.error("Não foi possível carregar o histórico de notificações:",error);
     list.innerHTML=`<div class="empty">Falha ao carregar notificações: ${esc(error.message||error)}</div>`;
+  }
+}
+async function sendTestNotifications(){
+  if(!orderPushActive){notify("Ative as notificações neste dispositivo antes de enviar os testes.",true);return}
+  const tests=[
+    {title:"Pedido de teste ainda não feito",body:"Entrega em 2 dias. Confira os itens: 2 bolos de chocolate."},
+    {title:"Pedidos não pagos: 3",body:"Cliente Teste 1, Cliente Teste 2 e Cliente Teste 3."},
+    {title:"Pedidos não entregues: 2",body:"Cliente Teste A e Cliente Teste B."},
+  ];
+  try{
+    const registration=await navigator.serviceWorker.ready;
+    for(const [index,test] of tests.entries()){
+      const notification={...test,id:`test-${Date.now()}-${index}`,receivedAt:new Date().toISOString(),url:"./index.html"};
+      await registration.showNotification(notification.title,{
+        body:notification.body,
+        icon:"./logo.png",
+        badge:"./logo.png",
+        data:{url:notification.url},
+        tag:notification.id,
+      });
+      await saveLocalNotification(notification);
+    }
+    await renderNotificationHistory();
+    notify("3 notificações de teste enviadas para este dispositivo.");
+  }catch(error){
+    console.error("Não foi possível enviar as notificações de teste:",error);
+    notify("Falha ao enviar as notificações de teste: "+(error.message||error),true);
   }
 }
 async function toggleNotificationHistory(forceOpen){

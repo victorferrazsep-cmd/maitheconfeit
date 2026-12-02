@@ -561,7 +561,15 @@ tbody tr:hover{background:#f8d4df}
 const SUPABASE_URL = "https://jsxurjbragxnutqvadyl.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_0m5jb1WEkjJcMk-WxfRd-w_M0mRmo8T";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-const KEY="doceGestao_v1";
+const KEY="maitheGestao_v1";
+const MAITHE_TABLES={
+  config_products:"maithe_config_products",
+  products:"maithe_products",
+  orders:"maithe_orders",
+  cash:"maithe_cash",
+  tasks:"maithe_tasks"
+};
+const maitheTable=table=>MAITHE_TABLES[table]||table;
 const CASH_RETURN_KEY=KEY+"_cash_return_percent";
 const REPORT_MONTH_KEY=KEY+"_report_month";
 const REPORT_MONTHS_KEY=KEY+"_report_months";
@@ -730,7 +738,7 @@ function notify(message,error=false){
 }
 
 async function selectTable(table){
-  const {data,error}=await sb.from(table).select("*");
+  const {data,error}=await sb.from(maitheTable(table)).select("*");
   if(error) throw error; return data||[];
 }
 async function loadDb(){
@@ -770,10 +778,10 @@ async function migrateLegacyLocalStorageIfNeeded(){
   const orders=(old.orders||[]).map(o=>({id:o.id||uid(),date:o.date||today(),client:capitalizeName(o.client),items:capitalizeOrderItems(o.items),total:Number(o.total)||0,payment:o.payment||"",feito:Boolean(o.steps?.feito ?? (["Pronto","Entregue"].includes(o.status))),pago:Boolean(o.steps?.pago ?? (o.status==="Pago")),entregue:Boolean(o.steps?.entregue ?? (o.status==="Entregue"))}));
   const cash=(old.cash||[]).map(c=>({id:c.id||uid(),date:c.date||today(),type:normalizeCashType(c.type||"Entrada"),desc:c.desc||c.description||c.descricao||"",cat:c.cat||"",method:c.method||"",value:Number(c.value)||0}));
   const results=await Promise.all([
-    config.length?sb.from("config_products").insert(config):Promise.resolve({error:null}),
-    products.length?sb.from("products").insert(products):Promise.resolve({error:null}),
-    orders.length?sb.from("orders").insert(orders):Promise.resolve({error:null}),
-    cash.length?sb.from("cash").insert(cash):Promise.resolve({error:null})
+    config.length?sb.from(maitheTable("config_products")).insert(config):Promise.resolve({error:null}),
+    products.length?sb.from(maitheTable("products")).insert(products):Promise.resolve({error:null}),
+    orders.length?sb.from(maitheTable("orders")).insert(orders):Promise.resolve({error:null}),
+    cash.length?sb.from(maitheTable("cash")).insert(cash):Promise.resolve({error:null})
   ]);
   const failed=results.find(r=>r.error); if(failed?.error) throw failed.error;
   localStorage.setItem(KEY+"_supabase_migrated","1");
@@ -785,8 +793,8 @@ async function migrateLegacyLocalStorageIfNeeded(){
   notify("Dados antigos do navegador migrados para o Supabase.");
 }
 
-async function saveRow(table,row){const {error}=await sb.from(table).upsert(row,{onConflict:"id"});if(error)throw error}
-async function removeRow(table,id){const {error}=await sb.from(table).delete().eq("id",id);if(error)throw error}
+async function saveRow(table,row){const {error}=await sb.from(maitheTable(table)).upsert(row,{onConflict:"id"});if(error)throw error}
+async function removeRow(table,id){const {error}=await sb.from(maitheTable(table)).delete().eq("id",id);if(error)throw error}
 async function save(){refreshAll()}
 function refreshAll(){renderDashboard();renderStock();renderOrders();renderCash();renderTasks()}
 

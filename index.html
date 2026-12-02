@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="manifest.json">
-<title>doce🩷bia — Feito com amor</title>
+<title>maithê🩷confeitaria — Feito com amor</title>
 <style>
 :root{
   --pink:#e56b91;
@@ -60,13 +60,29 @@ button{cursor:pointer}
 }
 .month span{background:#f8e2e8;padding:7px 28px;border-radius:3px}
 .mobile-month{display:none}
-.top-actions{display:flex;gap:8px}
+.top-actions{position:relative;display:flex;gap:8px;align-items:center}
 .icon-btn{
   border:0;border-radius:12px;width:48px;height:48px;
   background:#fbe7ec;color:var(--pink-dark);font-size:22px;
   box-shadow:0 3px 8px rgba(100,50,40,.08)
 }
 .icon-btn.active{background:#e66b91;color:#fff}
+.push-icon-btn{position:relative;display:grid;place-items:center;width:40px;height:48px;padding:0;border:0;background:transparent!important;box-shadow:none!important;color:var(--pink-dark);font-size:22px}
+.push-icon-btn:hover,.push-icon-btn:focus-visible{background:transparent!important;box-shadow:none!important}
+.push-status-flag{position:absolute;top:5px;right:2px;display:grid;width:15px;height:15px;place-items:center;border:2px solid #fff;border-radius:50%;background:var(--green);color:#fff;font-size:9px;font-weight:900;line-height:1}
+.push-status-flag[hidden]{display:none}
+.notification-history{position:absolute;top:calc(100% + 8px);right:0;z-index:60;width:min(360px,calc(100vw - 24px));max-height:min(480px,70vh);overflow:auto;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 12px 32px rgba(66,34,27,.2)}
+.notification-history[hidden]{display:none}
+.notification-history-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:var(--brown)}
+.notification-history-head strong{font-size:13px}
+.notification-history-close{width:28px;height:28px;border:0;border-radius:7px;background:#f3e3e6;color:#82435a;font-size:18px}
+.notification-history-list{display:grid;gap:7px}
+.notification-history-item{padding:9px;border:1px solid var(--line);border-radius:9px;background:#fff9fb}
+.notification-history-item header{display:flex;justify-content:space-between;gap:8px}
+.notification-history-item strong{font-size:12px;color:var(--brown)}
+.notification-history-item time{flex:none;color:var(--muted);font-size:10px}
+.notification-history-item p{margin:5px 0 0;color:var(--text);font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+.notification-history .notification-enable{margin-top:9px}
 .config-layout{display:grid;gap:14px;padding:16px}
 .config-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
 .config-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;cursor:pointer}
@@ -189,7 +205,7 @@ tbody tr:hover{background:#f8d4df}
 #pedidos .order-metric-summary{text-align:center}
 #pedidos .order-metric-summary>div{align-items:center}
 .order-metric-summary small{display:block;color:var(--muted);font-size:10px;font-weight:400}
-.order-cones-summary{justify-self:start;outline:1px solid var(--line);outline-offset:2px;border-radius:6px}
+.order-products-summary{justify-self:start;outline:1px solid var(--line);outline-offset:2px;border-radius:6px}
 .kpi{
   background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;
   box-shadow:var(--shadow)
@@ -249,6 +265,11 @@ tbody tr:hover{background:#f8d4df}
 .order-stage-selector{display:flex;gap:7px;flex-wrap:wrap}
 .order-stage-selector label{display:flex;align-items:center;gap:5px;padding:7px 9px;border:1px solid #eed6dd;border-radius:8px;background:#fff9fb;font-size:11px;font-weight:800;color:#744632}
 .order-stage-selector input{margin:0;accent-color:var(--pink-dark)}
+.order-encomenda-switch{cursor:pointer}
+.order-encomenda-switch input{appearance:none;position:relative;width:32px;height:18px;border:0;border-radius:12px;background:#d8c8cd;transition:background .15s}
+.order-encomenda-switch input::before{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;content:"";transition:transform .15s}
+.order-encomenda-switch input:checked{background:var(--pink)}
+.order-encomenda-switch input:checked::before{transform:translateX(14px)}
 .order-stage-badges{display:flex;justify-content:flex-end;gap:5px;flex-wrap:wrap;margin:0}
 .buyer-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:12px;padding:10px 16px 14px;background:#fff}
 .buyer-rank{display:flex;width:100%;height:246px;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-width:0;max-width:170px;justify-self:center;align-self:stretch}
@@ -390,15 +411,21 @@ tbody tr:hover{background:#f8d4df}
 <div class="app">
   <header class="topbar">
     <div class="brand">
-      <img class="logo" src="logo.png" alt="Logo Doce Bia">
+      <img class="logo" src="logo.png" alt="Logo Maithê Confeitaria">
       <div>
-        <h1>doce<span class="brand-heart">🩷</span>bia</h1>
+        <h1>maithê<span class="brand-heart">🩷</span>confeitaria</h1>
         <small>Gestão & Fluxo de Caixa</small>
         <div class="mobile-month" id="mobileMonthName"></div>
       </div>
     </div>
     <div class="month">PERÍODO: <span id="monthName">SETEMBRO</span></div>
     <div class="top-actions">
+      <button class="push-icon-btn" id="pushNotificationButton" title="Últimas notificações" aria-label="Últimas notificações" aria-expanded="false" aria-controls="notificationHistoryPanel" onclick="toggleNotificationHistory()">🔔<span class="push-status-flag" id="pushStatusFlag" aria-label="Push ativo" hidden>✓</span></button>
+      <div class="notification-history" id="notificationHistoryPanel" hidden>
+        <div class="notification-history-head"><strong>Últimas notificações</strong><button class="notification-history-close" type="button" aria-label="Fechar notificações" onclick="toggleNotificationHistory(false)">×</button></div>
+        <div class="notification-history-list" id="notificationHistoryList"></div>
+        <button class="btn small notification-enable" id="enableNotificationsButton" type="button" onclick="enableOrderNotifications()">Ativar notificações</button>
+      </div>
       <button class="icon-btn" title="Configurações" onclick="openSettings()">⚙️</button>
       <button class="icon-btn active" title="Novo lançamento" onclick="openQuick()">🏷️</button>
     </div>
@@ -416,7 +443,7 @@ tbody tr:hover{background:#f8d4df}
     <section id="dashboard" class="section active">
       <div class="dashboard-grid">
         <div class="card"><span class="ico">📦</span><div class="card-content"><label>Itens em estoque</label><strong id="dashItems">0</strong><small>Produtos Ativos</small></div></div>
-        <div class="card"><span class="ico">🧁</span><div class="card-content"><label>Pedidos do mês</label><div class="order-metric-summary"><div><strong id="dashOrders">0</strong><small id="dashOrdersLabel">Pedidos</small></div><div><strong id="dashCones">0</strong><small id="dashConesLabel">Cones</small></div></div></div></div>
+        <div class="card"><span class="ico">🧁</span><div class="card-content"><label>Pedidos do mês</label><div class="order-metric-summary"><div><strong id="dashOrders">0</strong><small id="dashOrdersLabel">Pedidos</small></div><div><strong id="dashProducts">0</strong><small id="dashProductsLabel">Produtos</small></div></div></div></div>
         <div class="card"><span class="ico">📈</span><div class="card-content"><label>Total de vendas</label><strong id="dashSales">R$ 0,00</strong><small class="subline" id="dashSalesReceived">Pagamentos Recebidos R$ 0,00</small><small class="subline" id="dashSalesPending">Pagamentos Pendentes R$ 0,00</small></div></div>
         <div class="card" id="dashBalanceCard"><span class="ico">💗</span><div class="card-content"><label>Saldo do caixa</label><strong id="dashBalance">R$ 0,00</strong><small class="subline" id="dashBalanceExpenses">Saídas R$ 0,00</small><small class="subline" id="dashBalanceReceived">Entradas R$ 0,00</small></div></div>
       </div>
@@ -426,7 +453,7 @@ tbody tr:hover{background:#f8d4df}
         <div id="buyerRanking" class="buyer-podium"></div>
       </div>
       <div class="panel">
-        <div class="panel-title">RANKING DOS SABORES MAIS VENDIDOS</div>
+        <div class="panel-title">RANKING DOS PRODUTOS MAIS VENDIDOS</div>
         <div id="flavorRanking" class="flavor-podium"></div>
       </div>
     </section>
@@ -456,13 +483,13 @@ tbody tr:hover{background:#f8d4df}
 
     <section id="pedidos" class="section">
       <div class="kpis order-kpis">
-        <div class="kpi"><div class="title">Pedidos</div><div class="order-metric-summary"><div><strong id="orderCount">0</strong><small id="orderCountLabel">Pedidos</small></div><div><strong id="orderConeCount">0</strong><small id="orderConeLabel">Cones</small></div></div></div>
-        <div class="kpi"><div class="title">Resumo dos pedidos</div><div class="order-status-summary"><div><strong id="orderDoneCount">0</strong><small>Feitos</small></div><div><strong id="orderPaidCount">0</strong><small>Pagos</small></div><div><strong id="orderDeliveredCount">0</strong><small>Entregues</small></div><div class="order-cones-summary"><strong id="orderMadeConeCount">0</strong><small>Cones feitos</small></div></div></div>
+        <div class="kpi"><div class="title">Pedidos</div><div class="order-metric-summary"><div><strong id="orderCount">0</strong><small id="orderCountLabel">Pedidos</small></div><div><strong id="orderProductCount">0</strong><small id="orderProductLabel">Produtos</small></div></div></div>
+        <div class="kpi"><div class="title">Resumo dos pedidos</div><div class="order-status-summary"><div><strong id="orderDoneCount">0</strong><small>Feitos</small></div><div><strong id="orderPaidCount">0</strong><small>Pagos</small></div><div><strong id="orderDeliveredCount">0</strong><small>Entregues</small></div><div class="order-products-summary"><strong id="orderMadeProductCount">0</strong><small>Produtos feitos</small></div></div></div>
         <div class="kpi" id="overduePaymentsCard"><div class="title">Pagamentos em atraso</div><div class="order-metric-summary"><div><strong id="orderOverdueCount">0</strong><small>Pedidos</small></div><div><strong id="orderOverdueValue">R$ 0,00</strong><small>Valor</small></div></div></div>
         <div class="card"><span class="ico">📈</span><div class="card-content"><label>Total de vendas</label><strong id="orderSales">R$ 0,00</strong><small class="subline" id="orderSalesReceived">Pagamentos Recebidos R$ 0,00</small><small class="subline" id="orderSalesPending">Pagamentos Pendentes R$ 0,00</small></div></div>
       </div>
       <div class="panel">
-        <div class="panel-title">PEDIDOS DA DOCERIA</div>
+        <div class="panel-title">PEDIDOS DA CONFEITARIA</div>
         <div class="toolbar">
           <div class="filters">
             <input class="input" id="orderSearch" placeholder="🔎 Cliente ou pedido..." oninput="renderOrders()">
@@ -560,6 +587,7 @@ tbody tr:hover{background:#f8d4df}
 
 const SUPABASE_URL = "https://jsxurjbragxnutqvadyl.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_0m5jb1WEkjJcMk-WxfRd-w_M0mRmo8T";
+const VAPID_PUBLIC_KEY = "BNNFsoxoDheH_d2WEfa3Mg0LqFN0EHkGzQV9goSrVAulo7kHKKxS8PGprZ19orE8YuIBsrgZAG4bhu5OWrLfPqs";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const KEY="maitheGestao_v1";
 const MAITHE_TABLES={
@@ -592,6 +620,7 @@ const isConfigured = () => !SUPABASE_URL.includes("COLE_AQUI") && !SUPABASE_ANON
 let db = {configProducts:[], products:[], orders:[], cash:[], tasks:[]};
 let loading = true;
 let confirmationAction = null;
+let orderPushActive = false;
 
 function normalizeCashType(value){
   const raw=String(value ?? "").trim();
@@ -737,6 +766,92 @@ function notify(message,error=false){
   document.body.appendChild(el); setTimeout(()=>el.remove(),3500);
 }
 
+function base64UrlToBytes(value){
+  const padding="=".repeat((4-value.length%4)%4);
+  return Uint8Array.from(atob((value+padding).replace(/-/g,"+").replace(/_/g,"/")),char=>char.charCodeAt(0));
+}
+async function enableOrderNotifications(){
+  if(!window.isSecureContext||!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){
+    notify("Notificações push precisam de HTTPS e de um navegador compatível.",true);return;
+  }
+  try{
+    const permission=Notification.permission==="default"?await Notification.requestPermission():Notification.permission;
+    if(permission!=="granted"){notify("Permita as notificações do navegador para receber os lembretes.",true);return}
+    const registration=await navigator.serviceWorker.register("./sw.js");
+    await navigator.serviceWorker.ready;
+    let subscription=await registration.pushManager.getSubscription();
+    if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:base64UrlToBytes(VAPID_PUBLIC_KEY)});
+    const {error}=await sb.functions.invoke("maithe-order-reminders",{body:{action:"subscribe",subscription:subscription.toJSON()}});
+    if(error)throw error;
+    setPushButtonState(true);
+    notify("Notificações de pedidos ativadas neste dispositivo.");
+  }catch(error){notify("Não foi possível ativar as notificações: "+(error.message||error),true)}
+}
+function setPushButtonState(active){
+  const button=document.getElementById("pushNotificationButton"),flag=document.getElementById("pushStatusFlag");
+  orderPushActive=active;
+  const enableButton=document.getElementById("enableNotificationsButton");
+  if(enableButton)enableButton.hidden=active;
+  if(!button||!flag)return;
+  button.title=active?"Últimas notificações — push ativo":"Últimas notificações";
+  button.setAttribute("aria-label",button.title);
+  flag.hidden=!active;
+}
+async function refreshOrderNotificationState(){
+  if(!("serviceWorker" in navigator)||!("Notification" in window)||Notification.permission!=="granted")return;
+  try{
+    const registration=await navigator.serviceWorker.getRegistration();
+    const subscription=await registration?.pushManager.getSubscription();
+    setPushButtonState(Boolean(subscription));
+  }catch(error){console.error("Não foi possível verificar a inscrição de notificações:",error)}
+}
+function openNotificationHistoryDatabase(){
+  return new Promise((resolve,reject)=>{
+    const request=indexedDB.open("maithe-notification-history",1);
+    request.onupgradeneeded=()=>{
+      if(!request.result.objectStoreNames.contains("notifications")){
+        request.result.createObjectStore("notifications",{keyPath:"id"});
+      }
+    };
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error);
+  });
+}
+async function getRecentNotifications(){
+  const database=await openNotificationHistoryDatabase();
+  return new Promise((resolve,reject)=>{
+    const transaction=database.transaction("notifications","readonly");
+    const request=transaction.objectStore("notifications").getAll();
+    request.onsuccess=()=>{
+      database.close();
+      resolve(request.result.sort((a,b)=>b.receivedAt.localeCompare(a.receivedAt)).slice(0,20));
+    };
+    request.onerror=()=>{database.close();reject(request.error)};
+  });
+}
+async function renderNotificationHistory(){
+  const list=document.getElementById("notificationHistoryList");
+  if(!list)return;
+  list.innerHTML='<div class="empty">Carregando notificações...</div>';
+  try{
+    const notifications=await getRecentNotifications();
+    list.innerHTML=notifications.length?notifications.map(item=>{
+      const receivedAt=new Date(item.receivedAt).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"});
+      return `<article class="notification-history-item"><header><strong>${esc(item.title)}</strong><time>${esc(receivedAt)}</time></header><p>${esc(item.body)}</p></article>`;
+    }).join(""):'<div class="empty">Nenhuma notificação recebida neste dispositivo.</div>';
+  }catch(error){
+    console.error("Não foi possível carregar o histórico de notificações:",error);
+    list.innerHTML=`<div class="empty">Falha ao carregar notificações: ${esc(error.message||error)}</div>`;
+  }
+}
+async function toggleNotificationHistory(forceOpen){
+  const panel=document.getElementById("notificationHistoryPanel"),button=document.getElementById("pushNotificationButton");
+  if(!panel||!button)return;
+  panel.hidden=forceOpen===undefined?!panel.hidden:!forceOpen;
+  button.setAttribute("aria-expanded",String(!panel.hidden));
+  if(!panel.hidden)await renderNotificationHistory();
+}
+
 async function selectTable(table){
   const {data,error}=await sb.from(maitheTable(table)).select("*");
   if(error) throw error; return data||[];
@@ -752,7 +867,7 @@ async function loadDb(){
     ]);
     db.configProducts=configProducts.map(x=>({name:capitalizeName(x.name),price:Number(x.price)||0,month:x.month||today().slice(0,7),id:x.id}));
     db.products=products.map(x=>({...x,name:capitalizeName(x.name),cat:capitalizeName(x.cat),brand:capitalizeName(x.brand),stock:Number(x.stock)||0,cost:Number(x.cost)||0,price:Number(x.price)||0,min:Number(x.min??1),purchaseDate:x.purchase_date||"",finished:Boolean(x.finished)}));
-    db.orders=orders.map(x=>({id:x.id,date:x.date,client:capitalizeName(x.client),items:capitalizeOrderItems(x.items),total:Number(x.total)||0,payment:x.payment||"",steps:{feito:Boolean(x.feito),pago:Boolean(x.pago),entregue:Boolean(x.entregue)}}));
+    db.orders=orders.map(x=>({id:x.id,date:x.date,client:capitalizeName(x.client),items:capitalizeOrderItems(x.items),total:Number(x.total)||0,payment:x.payment||"",encomenda:Boolean(x.encomenda),deliveryTime:String(x.delivery_time||"").slice(0,5),steps:{feito:Boolean(x.feito),pago:Boolean(x.pago),entregue:Boolean(x.entregue)}}));
     db.cash=cash.map(cashRowToLocal);
     try{
       const tasks=await selectTable("tasks");
@@ -775,7 +890,7 @@ async function migrateLegacyLocalStorageIfNeeded(){
   if(!empty) return;
   const config=(old.configProducts||[]).map(item=>typeof item==="string"?{id:uid(),name:capitalizeName(item),price:0,month:today().slice(0,7)}:{id:item.id||uid(),name:capitalizeName(item.name),price:Number(item.price)||0,month:item.month||today().slice(0,7)});
   const products=(old.products||[]).map(p=>({id:p.id||uid(),name:capitalizeName(p.name),cat:capitalizeName(p.cat),brand:capitalizeName(p.brand),spec:p.spec||"",stock:Number(p.stock)||0,unit:p.unit||"unid",cost:Number(p.cost)||0,price:Number(p.price)||0,min:Number(p.min??1),purchase_date:p.purchaseDate||null,finished:Boolean(p.finished)}));
-  const orders=(old.orders||[]).map(o=>({id:o.id||uid(),date:o.date||today(),client:capitalizeName(o.client),items:capitalizeOrderItems(o.items),total:Number(o.total)||0,payment:o.payment||"",feito:Boolean(o.steps?.feito ?? (["Pronto","Entregue"].includes(o.status))),pago:Boolean(o.steps?.pago ?? (o.status==="Pago")),entregue:Boolean(o.steps?.entregue ?? (o.status==="Entregue"))}));
+  const orders=(old.orders||[]).map(o=>({id:o.id||uid(),date:o.date||today(),client:capitalizeName(o.client),items:capitalizeOrderItems(o.items),total:Number(o.total)||0,payment:o.payment||"",encomenda:Boolean(o.encomenda),delivery_time:o.deliveryTime||null,feito:Boolean(o.steps?.feito ?? (["Pronto","Entregue"].includes(o.status))),pago:Boolean(o.steps?.pago ?? (o.status==="Pago")),entregue:Boolean(o.steps?.entregue ?? (o.status==="Entregue"))}));
   const cash=(old.cash||[]).map(c=>({id:c.id||uid(),date:c.date||today(),type:normalizeCashType(c.type||"Entrada"),desc:c.desc||c.description||c.descricao||"",cat:c.cat||"",method:c.method||"",value:Number(c.value)||0}));
   const results=await Promise.all([
     config.length?sb.from(maitheTable("config_products")).insert(config):Promise.resolve({error:null}),
@@ -788,7 +903,7 @@ async function migrateLegacyLocalStorageIfNeeded(){
   const [configProducts,products2,orders2,cash2]=await Promise.all([selectTable("config_products"),selectTable("products"),selectTable("orders"),selectTable("cash")]);
   db.configProducts=configProducts.map(x=>({id:x.id,name:capitalizeName(x.name),price:Number(x.price)||0,month:x.month}));
   db.products=products2.map(x=>({...x,name:capitalizeName(x.name),cat:capitalizeName(x.cat),brand:capitalizeName(x.brand),stock:Number(x.stock)||0,cost:Number(x.cost)||0,price:Number(x.price)||0,min:Number(x.min??1),purchaseDate:x.purchase_date||"",finished:Boolean(x.finished)}));
-  db.orders=orders2.map(x=>({id:x.id,date:x.date,client:capitalizeName(x.client),items:capitalizeOrderItems(x.items),total:Number(x.total)||0,payment:x.payment||"",steps:{feito:Boolean(x.feito),pago:Boolean(x.pago),entregue:Boolean(x.entregue)}}));
+  db.orders=orders2.map(x=>({id:x.id,date:x.date,client:capitalizeName(x.client),items:capitalizeOrderItems(x.items),total:Number(x.total)||0,payment:x.payment||"",encomenda:Boolean(x.encomenda),deliveryTime:String(x.delivery_time||"").slice(0,5),steps:{feito:Boolean(x.feito),pago:Boolean(x.pago),entregue:Boolean(x.entregue)}}));
   db.cash=cash2.map(cashRowToLocal);
   notify("Dados antigos do navegador migrados para o Supabase.");
 }
@@ -851,12 +966,12 @@ function renderDashboard(){
   const sales=summary.orders.reduce((sum,order)=>sum+(Number(order.total)||0),0);
   const pending=summary.orders.filter(order=>!order.steps.pago).reduce((sum,order)=>sum+(Number(order.total)||0),0);
   const balance=getDashboardCashBalance(months);
-  const coneCount=countOrderCones(summary.orders);
+  const productCount=countOrderProducts(summary.orders);
   document.getElementById("dashItems").textContent=db.products.filter(p=>!p.finished).length;
   document.getElementById("dashOrders").textContent=summary.orders.length;
   document.getElementById("dashOrdersLabel").textContent=summary.orders.length===1?"Pedido":"Pedidos";
-  document.getElementById("dashCones").textContent=coneCount;
-  document.getElementById("dashConesLabel").textContent=coneCount===1?"Cone":"Cones";
+  document.getElementById("dashProducts").textContent=productCount;
+  document.getElementById("dashProductsLabel").textContent=productCount===1?"Produto":"Produtos";
   document.getElementById("dashSales").textContent=money(sales);
   document.getElementById("dashSalesReceived").textContent=`Pagamentos Recebidos ${money(received)}`;
   document.getElementById("dashSalesPending").textContent=`Pagamentos Pendentes ${money(pending)}`;
@@ -875,9 +990,20 @@ function renderBuyerRanking(orders){
   document.getElementById("buyerRanking").innerHTML=ranking.map((buyer,index)=>{const place=index+1,medal=place===1?"🥇":place===2?"🥈":"🥉";return `<article class="buyer-rank place-${place}"><div class="rank-avatar"><img class="buyer-avatar" src="img${place}.png" alt="Imagem do ${place}º lugar" loading="lazy"><span class="flavor-medal">${medal}</span></div><div class="buyer-name" title="${esc(buyer.name)}">${esc(buyer.name)}</div><div class="buyer-sales"><strong>${money(buyer.total)}</strong><small>${buyer.orders} ${buyer.orders===1?"Pedido":"Pedidos"}</small></div></article>`}).join("");
 }
 function renderFlavorRanking(orders){
-  const flavors=[{name:"Brigadeiro",pattern:/\bbrigadeiros?\b/,quantity:0},{name:"Beijinho",pattern:/\bbeijinhos?\b/,quantity:0},{name:"Casadinho",pattern:/\bcasadinhos?\b/,quantity:0},{name:"Doce de Leite",pattern:/\bdoce\s+de\s+leite\b/,quantity:0}];
-  orders.forEach(order=>String(order.items||"").split(/\s*[|+]\s*/).forEach(item=>{const m=item.match(/^\s*(\d+)\s*x?\s*/i),q=m?Number(m[1]):1,n=item.toLocaleLowerCase("pt-BR");flavors.forEach(f=>{if(f.pattern.test(n))f.quantity+=q})}));
-  const medals=["🥇","🥈","🥉","🏅"];document.getElementById("flavorRanking").innerHTML=[...flavors].sort((a,b)=>b.quantity-a.quantity).map((flavor,index)=>{const place=index+1;return `<article class="flavor-rank place-${place}"><div class="rank-avatar"><img class="buyer-avatar" src="img${place}${place}.png" alt="Imagem do ${place}º lugar no ranking de sabores" loading="lazy"><span class="flavor-medal">${medals[index]}</span></div><div class="buyer-name">${esc(flavor.name)}</div><div class="buyer-sales"><strong>${flavor.quantity}</strong><small>${flavor.quantity===1?"unidade vendida":"Feitos"}</small></div></article>`}).join("");
+  const soldProducts=new Map();
+  orders.forEach(order=>String(order.items||"").split(/\s*[|+]\s*/).forEach(item=>{
+    const match=item.match(/^\s*(\d+)\s*x?\s*(.*)$/i),name=(match?match[2]:item).trim();
+    if(!name)return;
+    const key=name.toLocaleLowerCase("pt-BR"),product=soldProducts.get(key)||{name,quantity:0};
+    product.quantity+=match?Number(match[1]):1;
+    soldProducts.set(key,product);
+  }));
+  const ranking=[...soldProducts.values()].sort((a,b)=>b.quantity-a.quantity||a.name.localeCompare(b.name,"pt-BR"));
+  if(!ranking.length){document.getElementById("flavorRanking").innerHTML='<div class="empty">Nenhum produto vendido.</div>';return}
+  document.getElementById("flavorRanking").innerHTML=ranking.map((product,index)=>{
+    const place=index+1,imageRank=(index%4)+1,medal=place===1?"🥇":place===2?"🥈":place===3?"🥉":"🏅";
+    return `<article class="flavor-rank place-${place}"><div class="rank-avatar"><img class="buyer-avatar" src="img${imageRank}${imageRank}.png" alt="Imagem do ${place}º lugar" loading="lazy"><span class="flavor-medal">${medal}</span></div><div class="buyer-name">${esc(product.name)}</div><div class="buyer-sales"><strong>${product.quantity}</strong><small>${product.quantity===1?"unidade vendida":"unidades vendidas"}</small></div></article>`;
+  }).join("");
 }
 function renderStock(){
   const q=(document.getElementById("stockSearch")?.value||"").toLowerCase(),filter=document.getElementById("stockFilter")?.value||"";
@@ -887,7 +1013,7 @@ function renderStock(){
 }
 async function toggleProductFinished(id,finished){const p=db.products.find(x=>x.id===id);if(!p)return;p.finished=finished;try{await saveRow("products",{id:p.id,name:p.name,cat:p.cat||"",brand:p.brand||"",spec:p.spec||"",stock:p.stock,unit:p.unit,cost:p.cost,price:p.price||0,min:p.min,purchase_date:p.purchaseDate||null,finished});save()}catch(e){notify("Erro ao atualizar produto: "+e.message,true)}}
 
-function countOrderCones(orders){return orders.reduce((total,order)=>total+String(order.items||"").split(/\s*[|+]\s*/).reduce((sum,item)=>{if(!item.trim())return sum;const quantity=item.match(/^\s*(\d+)\s*x?\s*/i);return sum+(quantity?Number(quantity[1]):1)},0),0)}
+function countOrderProducts(orders){return orders.reduce((total,order)=>total+String(order.items||"").split(/\s*[|+]\s*/).reduce((sum,item)=>{if(!item.trim())return sum;const quantity=item.match(/^\s*(\d+)\s*x?\s*/i);return sum+(quantity?Number(quantity[1]):1)},0),0)}
 function renderOrders(){
   const q=(document.getElementById("orderSearch")?.value||"").toLowerCase(),filter=document.getElementById("orderFilter")?.value||"";
   const selectedMonths=new Set(getSelectedReportMonths());
@@ -896,9 +1022,9 @@ function renderOrders(){
   const rows=monthOrders.filter(o=>(o.client+" "+o.items).toLowerCase().includes(q)&&(!filter||Boolean(o.steps[status])===expected)).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
   const received=monthOrders.filter(o=>o.steps.pago).reduce((s,o)=>s+o.total,0),toReceive=monthOrders.filter(o=>!o.steps.pago).reduce((s,o)=>s+o.total,0);
   const overdue=monthOrders.filter(o=>!o.steps.pago&&o.payment&&o.payment<today()),overdueValue=overdue.reduce((sum,o)=>sum+(Number(o.total)||0),0),sales=monthOrders.reduce((sum,o)=>sum+(Number(o.total)||0),0);
-  const coneCount=countOrderCones(monthOrders),madeConeCount=countOrderCones(monthOrders.filter(o=>o.steps.feito));
+  const productCount=countOrderProducts(monthOrders),madeProductCount=countOrderProducts(monthOrders.filter(o=>o.steps.feito));
   document.getElementById("overduePaymentsCard").classList.toggle("has-overdue",overdue.length>0);
-  document.getElementById("orderCount").textContent=monthOrders.length;document.getElementById("orderCountLabel").textContent=monthOrders.length===1?"Pedido":"Pedidos";document.getElementById("orderConeCount").textContent=coneCount;document.getElementById("orderConeLabel").textContent=coneCount===1?"Cone":"Cones";document.getElementById("orderDoneCount").textContent=monthOrders.filter(o=>o.steps.feito).length;document.getElementById("orderPaidCount").textContent=monthOrders.filter(o=>o.steps.pago).length;document.getElementById("orderDeliveredCount").textContent=monthOrders.filter(o=>o.steps.entregue).length;document.getElementById("orderMadeConeCount").textContent=madeConeCount;document.getElementById("orderOverdueCount").textContent=overdue.length;document.getElementById("orderOverdueValue").textContent=money(overdueValue);
+  document.getElementById("orderCount").textContent=monthOrders.length;document.getElementById("orderCountLabel").textContent=monthOrders.length===1?"Pedido":"Pedidos";document.getElementById("orderProductCount").textContent=productCount;document.getElementById("orderProductLabel").textContent=productCount===1?"Produto":"Produtos";document.getElementById("orderDoneCount").textContent=monthOrders.filter(o=>o.steps.feito).length;document.getElementById("orderPaidCount").textContent=monthOrders.filter(o=>o.steps.pago).length;document.getElementById("orderDeliveredCount").textContent=monthOrders.filter(o=>o.steps.entregue).length;document.getElementById("orderMadeProductCount").textContent=madeProductCount;document.getElementById("orderOverdueCount").textContent=overdue.length;document.getElementById("orderOverdueValue").textContent=money(overdueValue);
   document.getElementById("orderSales").textContent=money(sales);document.getElementById("orderSalesReceived").textContent=`Pagamentos Recebidos ${money(received)}`;document.getElementById("orderSalesPending").textContent=`Pagamentos Pendentes ${money(toReceive)}`;
   document.getElementById("orderCards").innerHTML=rows.map(o=>{const steps=[["Feito",o.steps.feito],["Pago",o.steps.pago],["Entregue",o.steps.entregue]],isOverdue=!o.steps.pago&&o.payment&&o.payment<today();return `<article class="order${isOverdue?" overdue":""}"><div class="order-top"><h3>👤 ${esc(o.client)}</h3><div class="order-stage-badges">${steps.map(([label,done])=>`<span class="badge ${done?"ok":"warn"}">${done?"✓":"○"} ${label}</span>`).join("")}</div></div><p>📅 ${formatDate(o.date)}</p><p>🧁 ${esc(o.items)}</p><div class="order-footer"><div class="order-total">${money(o.total)}</div><div class="order-actions"><button class="btn small secondary order-icon-btn" aria-label="Editar pedido" title="Editar pedido" onclick="openOrder('${o.id}')">✎</button><button class="btn small order-icon-btn" aria-label="Excluir pedido" title="Excluir pedido" onclick="deleteOrder('${o.id}')">🗑</button></div></div></article>`}).join("")||`<div class="empty">Nenhum pedido encontrado.</div>`;
 }
@@ -957,16 +1083,17 @@ async function saveProduct(e,id){e.preventDefault();const f=new FormData(e.targe
 async function deleteProduct(id){const product=db.products.find(item=>item.id===id);if(!product)return;askConfirmation("Excluir produto",`Tem certeza de que deseja excluir <b>${esc(product.name)}</b>?`,"Excluir produto",async()=>{try{await removeRow("products",id);db.products=db.products.filter(item=>item.id!==id);save();notify("Produto excluído.")}catch(e){notify("Erro ao excluir produto: "+e.message,true)}})}
 
 function openOrder(id){
-  const o=db.orders.find(x=>x.id===id)||{id:"",date:today(),client:"",items:"",total:0,steps:{feito:true,pago:false,entregue:false}};
+  const o=db.orders.find(x=>x.id===id)||{id:"",date:today(),client:"",items:"",total:0,encomenda:false,deliveryTime:"",steps:{feito:false,pago:false,entregue:false}};
   const orderRows=o.items?String(o.items).split(" | ").map(item=>{const m=item.match(/^\s*(\d+)\s*x\s*(.*)$/i);return {quantity:m?m[1]:1,name:m?m[2].trim():item.trim()}}):[{quantity:1,name:""}];
-  openModal(id?"Editar pedido":"Novo pedido",`<form class="form" onsubmit="saveOrder(event,'${id||""}')"><div class="field"><label>Data</label><input class="input" type="date" name="date" value="${o.date}" required></div><div class="field"><label>Cliente</label><input class="input" name="client" value="${esc(o.client)}" required></div><div class="field full"><div class="order-item-head"><label>Qntd Itens</label><label>Item do pedido</label></div><div id="orderItemRows"></div><button type="button" class="btn secondary btn-add-item" onclick="addOrderItemRow()">Adicionar mais itens</button></div><div class="field full"><label>Esteira de status</label><div class="order-stage-selector"><label><input type="checkbox" name="feito" ${o.steps.feito?"checked":""}> Feito</label><label><input type="checkbox" name="pago" onchange="toggleOrderPaymentDate(this.checked)" ${o.steps.pago?"checked":""}> Pago</label><label><input type="checkbox" name="entregue" ${o.steps.entregue?"checked":""}> Entregue</label></div></div><div class="field" id="orderPaymentDate" style="display:${o.steps.pago?"none":"flex"}"><label>Data de pagamento</label><input class="input" type="date" name="payment" value="${esc(o.payment||"")}"></div><div class="field"><label>Total do pedido</label><input class="input" type="number" step="0.01" name="total" value="${Number(o.total||0).toFixed(2)}" readonly></div><div class="modal-footer field full"><button type="button" class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn">Salvar pedido</button></div></form>`);
-  orderRows.forEach(row=>addOrderItemRow(row.quantity,row.name));updateOrderTotal();
+  openModal(id?"Editar pedido":"Novo pedido",`<form class="form" onsubmit="saveOrder(event,'${id||""}')"><div class="field"><label>Data da entrega</label><input class="input" type="date" name="date" value="${o.date}" required></div><div class="field" id="orderDeliveryTime" style="display:${o.encomenda?"flex":"none"}"><label>Horário de entrega</label><input class="input" type="time" name="delivery_time" value="${esc(o.deliveryTime||"")}"></div><div class="field"><label>Cliente</label><input class="input" name="client" value="${esc(o.client)}" required></div><div class="field full"><div class="order-item-head"><label>Qntd Itens</label><label>Item do pedido</label></div><div id="orderItemRows"></div><button type="button" class="btn secondary btn-add-item" onclick="addOrderItemRow()">Adicionar mais itens</button></div><div class="field full"><label>Esteira de status</label><div class="order-stage-selector"><label><input type="checkbox" name="feito" ${o.steps.feito?"checked":""}> Feito</label><label><input type="checkbox" name="pago" onchange="toggleOrderPaymentDate(this.checked)" ${o.steps.pago?"checked":""}> Pago</label><label><input type="checkbox" name="entregue" ${o.steps.entregue?"checked":""}> Entregue</label><label class="order-encomenda-switch"><input type="checkbox" name="encomenda" onchange="toggleOrderEncomenda(this.checked)" ${o.encomenda?"checked":""}> Encomenda</label></div></div><div class="field" id="orderPaymentDate" style="display:${o.steps.pago?"none":"flex"}"><label>Data de pagamento</label><input class="input" type="date" name="payment" value="${esc(o.payment||"")}"></div><div class="field"><label>Total do pedido</label><input class="input" type="number" min="0" step="0.01" name="total" value="${Number(o.total||0).toFixed(2)}" data-manual="${id?"true":"false"}" oninput="this.dataset.manual='true'"></div><div class="modal-footer field full"><button type="button" class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn">Salvar pedido</button></div></form>`);
+  orderRows.forEach(row=>addOrderItemRow(row.quantity,row.name,false));
 }
 function toggleOrderPaymentDate(paid){const field=document.getElementById("orderPaymentDate");if(field)field.style.display=paid?"none":"flex"}
-window.addOrderItemRow=function(quantity=1,selectedName=""){
-  const container=document.getElementById("orderItemRows");if(!container)return;const products=Array.isArray(db.configProducts)?db.configProducts:[];const options=products.map(item=>`<option value="${esc(item.name)}" ${item.name===selectedName?"selected":""}>${esc(item.name)}</option>`).join("");const legacyOption=selectedName&&!products.some(item=>item.name===selectedName)?`<option value="${esc(selectedName)}" selected>${esc(selectedName)}</option>`:"";const row=document.createElement("div");row.className="order-item-row";row.innerHTML=`<input class="input order-item-quantity" type="number" min="1" step="1" value="${esc(quantity)}" aria-label="Qntd Itens" oninput="updateOrderTotal()"><select class="select" aria-label="Item do pedido" onchange="updateOrderTotal()"><option value="">Selecione um produto</option>${options}${legacyOption}</select>`;container.appendChild(row);updateOrderTotal()
+function toggleOrderEncomenda(enabled){const field=document.getElementById("orderDeliveryTime");if(field)field.style.display=enabled?"flex":"none"}
+window.addOrderItemRow=function(quantity=1,selectedName="",recalculateTotal=true){
+  const container=document.getElementById("orderItemRows");if(!container)return;const products=Array.isArray(db.configProducts)?db.configProducts:[];const options=products.map(item=>`<option value="${esc(item.name)}" ${item.name===selectedName?"selected":""}>${esc(item.name)}</option>`).join("");const legacyOption=selectedName&&!products.some(item=>item.name===selectedName)?`<option value="${esc(selectedName)}" selected>${esc(selectedName)}</option>`:"";const row=document.createElement("div");row.className="order-item-row";row.innerHTML=`<input class="input order-item-quantity" type="number" min="1" step="1" value="${esc(quantity)}" aria-label="Qntd Itens" oninput="updateOrderTotal()"><select class="select" aria-label="Item do pedido" onchange="updateOrderTotal()"><option value="">Selecione um produto</option>${options}${legacyOption}</select>`;container.appendChild(row);if(recalculateTotal)updateOrderTotal()
 };
-window.updateOrderTotal=function(){const total=[...document.querySelectorAll("#orderItemRows .order-item-row")].reduce((sum,row)=>{const q=Math.max(1,Number(row.querySelector("input").value)||1),name=row.querySelector("select").value,product=db.configProducts.find(item=>item.name===name);return sum+q*(product?Number(product.price)||0:0)},0);const input=document.querySelector('#modalBody input[name="total"]');if(input)input.value=total.toFixed(2)};
+window.updateOrderTotal=function(){const input=document.querySelector('#modalBody input[name="total"]');if(!input||input.dataset.manual==="true")return;const total=[...document.querySelectorAll("#orderItemRows .order-item-row")].reduce((sum,row)=>{const q=Math.max(1,Number(row.querySelector("input").value)||1),name=row.querySelector("select").value,product=db.configProducts.find(item=>item.name===name);return sum+q*(product?Number(product.price)||0:0)},0);input.value=total.toFixed(2)};
 async function saveOrder(e,id){
   e.preventDefault();
   const f=new FormData(e.target);
@@ -980,12 +1107,13 @@ async function saveOrder(e,id){
     document.querySelector("#orderItemRows select")?.focus();
     return;
   }
-  const obj={id:id||uid(),date:f.get("date"),client:capitalizeName(f.get("client")),items:itemsRaw,total:+f.get("total")||0,payment:f.get("payment")||"",feito:f.has("feito"),pago:f.has("pago"),entregue:f.has("entregue")};
+  const encomenda=f.has("encomenda");
+  const obj={id:id||uid(),date:f.get("date"),client:capitalizeName(f.get("client")),items:itemsRaw,total:+f.get("total")||0,payment:f.get("payment")||"",encomenda,delivery_time:encomenda?f.get("delivery_time")||null:null,feito:f.has("feito"),pago:f.has("pago"),entregue:f.has("entregue")};
   const submit=e.submitter;
   if(submit)submit.disabled=true;
   try{
     await saveRow("orders",obj);
-    const local={id:obj.id,date:obj.date,client:obj.client,items:obj.items,total:obj.total,payment:obj.payment,steps:{feito:obj.feito,pago:obj.pago,entregue:obj.entregue}};
+    const local={id:obj.id,date:obj.date,client:obj.client,items:obj.items,total:obj.total,payment:obj.payment,encomenda:obj.encomenda,deliveryTime:obj.delivery_time||"",steps:{feito:obj.feito,pago:obj.pago,entregue:obj.entregue}};
     if(id)db.orders=db.orders.map(o=>o.id===id?local:o);
     else db.orders.push(local);
     closeModal();save();notify("Pedido salvo.");
@@ -1109,7 +1237,7 @@ function openSettings(monthFilter="all"){
     <div class="config-panel">
       <div class="config-header" onclick="toggleSettingsTopic('settingsProductsContent')"><h3>Produtos Cadastrados</h3><button class="settings-toggle" type="button" data-topic="Produtos Cadastrados" aria-label="Mostrar Produtos Cadastrados" title="Mostrar Produtos Cadastrados" aria-expanded="false" aria-controls="settingsProductsContent">⌄</button></div>
       <div id="settingsProductsContent" class="config-topic-body" hidden>
-        <form onsubmit="event.preventDefault();addConfigProduct(this.name.value,this.price.value);this.reset();" style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"><input class="input" name="name" placeholder="Ex.: Cone Doce de Leite" style="flex:1;min-width:180px"><input class="input" name="price" type="number" min="0" step="0.01" placeholder="Preço R$" aria-label="Preço do produto" style="width:115px"><button class="btn small" type="submit">+ Adicionar</button></form>
+        <form onsubmit="event.preventDefault();addConfigProduct(this.name.value,this.price.value);this.reset();" style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"><input class="input" name="name" placeholder="Ex.: Brigadeiro Gourmet" style="flex:1;min-width:180px"><input class="input" name="price" type="number" min="0" step="0.01" placeholder="Preço R$" aria-label="Preço do produto" style="width:115px"><button class="btn small" type="submit">+ Adicionar</button></form>
         <div class="config-list">${visible.length?visible.map(item=>`<div class="config-item"><div><strong>${esc(item.name)}</strong></div><div class="config-actions"><input class="input" type="number" min="0" step="0.01" value="${Number(item.price)||0}" aria-label="Preço de ${esc(item.name)}" onchange="saveConfigProductPrice(${item.index},this.value)" style="width:105px;padding:6px 8px"><button class="btn small" onclick="removeConfigProduct(${item.index})">Excluir</button></div></div>`).join(""): `<div class="empty">Nenhum produto cadastrado.</div>`}</div>
       </div>
     </div>
@@ -1142,13 +1270,20 @@ async function exportDrePdf(){
   const dividerY=titleY+21;pdf.setDrawColor(230,200,208);pdf.setLineWidth(.5);pdf.line(margin,dividerY,pageWidth-margin,dividerY);
   const rows=[...document.querySelectorAll("#caixa .dre-row")].map(row=>{const amount=row.querySelector("strong");return {label:row.querySelector("span").textContent,value:amount.textContent,total:row.classList.contains("dre-result"),subtotal:row.classList.contains("dre-subtotal"),color:amount.classList.contains("cash-positive")?[76,137,86]:amount.classList.contains("cash-negative")?[182,77,88]:[79,48,39]}});
   rows.forEach((row,index)=>{const y=dividerY+14+index*13;if(row.total){pdf.setFillColor(250,239,242);pdf.roundedRect(margin,y-8,pageWidth-margin*2,13,2,2,"F")}pdf.setFont("helvetica",row.total||row.subtotal?"bold":"normal");pdf.setFontSize(row.total?12:11);pdf.setTextColor(79,48,39);pdf.text(row.label,margin+4,y);pdf.setTextColor(...row.color);pdf.text(row.value,pageWidth-margin-4,y,{align:"right"})});
-  pdf.setFont("helvetica","normal");pdf.setFontSize(9);pdf.setTextColor(152,123,112);pdf.text("Doce Bia - Gestão & Fluxo de Caixa",pageWidth/2,280,{align:"center"});
+  pdf.setFont("helvetica","normal");pdf.setFontSize(9);pdf.setTextColor(152,123,112);pdf.text("Maithê Confeitaria - Gestão & Fluxo de Caixa",pageWidth/2,280,{align:"center"});
   pdf.save(`DRE-Simplificada-${today()}.pdf`)
 }
-function exportData(){const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="backup-doce-gestao.json";a.click();URL.revokeObjectURL(a.href)}
+function exportData(){const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="backup-maithe-confeitaria.json";a.click();URL.revokeObjectURL(a.href)}
 
 document.querySelectorAll(".nav button").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));btn.classList.add("active");document.getElementById(btn.dataset.section).classList.add("active");refreshAll()}));
-monthLabel();refreshAll();loadDb();
+monthLabel();refreshAll();loadDb();refreshOrderNotificationState();
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.addEventListener("message",event=>{
+    if(event.data?.type==="PUSH_NOTIFICATION_RECEIVED"&&!document.getElementById("notificationHistoryPanel")?.hidden){
+      renderNotificationHistory();
+    }
+  });
+}
 </script>
 </body>
 </html>

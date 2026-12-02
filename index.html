@@ -830,16 +830,6 @@ function openNotificationHistoryDatabase(){
     request.onerror=()=>reject(request.error);
   });
 }
-async function saveLocalNotification(notification){
-  const database=await openNotificationHistoryDatabase();
-  return new Promise((resolve,reject)=>{
-    const transaction=database.transaction("notifications","readwrite");
-    transaction.objectStore("notifications").put(notification);
-    transaction.oncomplete=()=>{database.close();resolve()};
-    transaction.onerror=()=>{database.close();reject(transaction.error)};
-    transaction.onabort=()=>{database.close();reject(transaction.error)};
-  });
-}
 async function getRecentNotifications(){
   const database=await openNotificationHistoryDatabase();
   return new Promise((resolve,reject)=>{
@@ -869,26 +859,20 @@ async function renderNotificationHistory(){
 }
 async function sendTestNotifications(){
   if(!orderPushActive){notify("Ative as notificações neste dispositivo antes de enviar os testes.",true);return}
-  const tests=[
-    {title:"Pedido de teste ainda não feito",body:"Entrega em 2 dias. Confira os itens: 2 bolos de chocolate."},
-    {title:"Pedidos não pagos: 3",body:"Cliente Teste 1, Cliente Teste 2 e Cliente Teste 3."},
-    {title:"Pedidos não entregues: 2",body:"Cliente Teste A e Cliente Teste B."},
-  ];
   try{
     const registration=await navigator.serviceWorker.ready;
-    for(const [index,test] of tests.entries()){
-      const notification={...test,id:`test-${Date.now()}-${index}`,receivedAt:new Date().toISOString(),url:"./index.html"};
-      await registration.showNotification(notification.title,{
-        body:notification.body,
-        icon:"./logo.png",
-        badge:"./logo.png",
-        data:{url:notification.url},
-        tag:notification.id,
-      });
-      await saveLocalNotification(notification);
-    }
-    await renderNotificationHistory();
-    notify("3 notificações de teste enviadas para este dispositivo.");
+    const subscription=await registration.pushManager.getSubscription();
+    if(!subscription){setPushButtonState(false);notify("Este dispositivo não está inscrito para receber notificações.",true);return}
+    const subscriptionPayload=subscription.toJSON();
+    const {error:subscribeError}=await sb.functions.invoke("maithe-order-reminders",{
+      body:{action:"subscribe",subscription:subscriptionPayload},
+    });
+    if(subscribeError)throw subscribeError;
+    const {data,error}=await sb.functions.invoke("maithe-order-reminders",{
+      body:{action:"test",subscription:subscriptionPayload},
+    });
+    if(error)throw error;
+    notify(`${data.sent} notificações de teste enviadas para este dispositivo.`);
   }catch(error){
     console.error("Não foi possível enviar as notificações de teste:",error);
     notify("Falha ao enviar as notificações de teste: "+(error.message||error),true);

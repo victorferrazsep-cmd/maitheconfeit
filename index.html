@@ -67,7 +67,8 @@ button{cursor:pointer}
   box-shadow:0 3px 8px rgba(100,50,40,.08)
 }
 .icon-btn.active{background:#e66b91;color:#fff}
-.push-icon-btn{position:relative;display:grid;place-items:center;width:40px;height:48px;padding:0;border:0;background:transparent!important;box-shadow:none!important;color:var(--pink-dark);font-size:22px}
+.push-icon-btn{position:relative;display:grid;place-items:center;width:40px;height:48px;padding:0;border:0;background:transparent!important;box-shadow:none!important;color:var(--pink-dark)}
+.push-icon-btn svg{display:block;width:22px;height:22px}
 .push-icon-btn:hover,.push-icon-btn:focus-visible{background:transparent!important;box-shadow:none!important}
 .push-status-flag{position:absolute;top:5px;right:2px;display:grid;width:15px;height:15px;place-items:center;border:2px solid #fff;border-radius:50%;background:var(--green);color:#fff;font-size:9px;font-weight:900;line-height:1}
 .push-status-flag[hidden]{display:none}
@@ -380,30 +381,38 @@ tbody tr:hover{background:#f8d4df}
   table{min-width:900px}
 }
 @media(max-width:500px){
-  .dashboard-grid,.kpis{grid-template-columns:1fr}
+  .brand h1{font-size:11px;white-space:nowrap}
+  .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dashboard-grid .card{padding:10px 9px;grid-template-columns:26px minmax(0,1fr);column-gap:6px}
+  .dashboard-grid .card .ico{font-size:23px}
+  .kpis{grid-template-columns:1fr}
   .order-kpis{grid-template-columns:1fr}
   .stock-kpis{grid-template-columns:1fr}
   .buyer-podium{gap:6px;padding:10px 8px 12px}
-  .flavor-podium{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:10px 8px 12px}
+  .flavor-podium{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:10px 8px 12px}
   .buyer-rank{height:199px}
   .buyer-avatar{width:67px;height:67px}
   .rank-avatar{width:67px;height:93px}
-  .flavor-rank .rank-avatar{width:95px;height:121px}
+  .flavor-rank .rank-avatar{width:52px;height:70px}
+  .flavor-rank .buyer-avatar{width:48px;height:48px}
   .buyer-rank.place-2 .rank-avatar{margin-top:16px}
   .buyer-rank.place-3 .rank-avatar{margin-top:22px}
   .buyer-name{padding:2px;font-size:11px}
+  .flavor-rank .buyer-name{padding:2px 1px;font-size:9px}
   .buyer-sales{min-height:60px;padding:7px 3px}
   .buyer-rank.place-1 .buyer-sales{min-height:72px}
   .buyer-rank.place-3 .buyer-sales{min-height:58px}
-  .flavor-rank .buyer-sales{min-height:58px}
-  .flavor-rank.place-1 .buyer-sales{min-height:68px}
-  .flavor-rank.place-2 .buyer-sales{min-height:62px}
-  .flavor-rank.place-3 .buyer-sales{min-height:58px}
+  .flavor-rank .buyer-sales,.flavor-rank.place-1 .buyer-sales,.flavor-rank.place-2 .buyer-sales,.flavor-rank.place-3 .buyer-sales{min-height:48px;padding:5px 2px}
   .buyer-sales strong{font-size:18px}
   .buyer-sales small{font-size:10px}
+  .flavor-rank .buyer-sales strong{font-size:14px}
+  .flavor-rank .buyer-sales small{font-size:8px}
   .order-cards{grid-template-columns:1fr}
   .nav{overflow-x:auto}.nav button{white-space:nowrap}
   .form{grid-template-columns:1fr}.field.full{grid-column:auto}
+}
+@media(max-width:380px){
+  .brand h1{font-size:9px}
 }
 </style>
 </head>
@@ -420,7 +429,7 @@ tbody tr:hover{background:#f8d4df}
     </div>
     <div class="month">PERÍODO: <span id="monthName">SETEMBRO</span></div>
     <div class="top-actions">
-      <button class="push-icon-btn" id="pushNotificationButton" title="Últimas notificações" aria-label="Últimas notificações" aria-expanded="false" aria-controls="notificationHistoryPanel" onclick="toggleNotificationHistory()">🔔<span class="push-status-flag" id="pushStatusFlag" aria-label="Push ativo" hidden>✓</span></button>
+      <button class="push-icon-btn" id="pushNotificationButton" title="Últimas notificações" aria-label="Últimas notificações" aria-expanded="false" aria-controls="notificationHistoryPanel" onclick="toggleNotificationHistory()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span class="push-status-flag" id="pushStatusFlag" aria-label="Push ativo" hidden>✓</span></button>
       <div class="notification-history" id="notificationHistoryPanel" hidden>
         <div class="notification-history-head"><strong>Últimas notificações</strong><button class="notification-history-close" type="button" aria-label="Fechar notificações" onclick="toggleNotificationHistory(false)">×</button></div>
         <div class="notification-history-list" id="notificationHistoryList"></div>

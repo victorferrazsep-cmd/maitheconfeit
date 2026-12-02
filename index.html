@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="manifest" href="manifest.json">
+<title>doce🩷bia — Feito com amor</title>
+<style>
+:root{
+  --pink:#e56b91;
+  --pink-dark:#9e3f5f;
+  --pink-soft:#f8dfe8;
+  --rose:#f4c8d5;
+  --cream:#fffaf7;
+  --brown:#71351f;
+  --brown-2:#8c5138;
+  --text:#4f3027;
+  --muted:#987b70;
+  --line:#efd8de;
+  --green:#72a878;
+  --green-soft:#e4f0dc;
+  --yellow:#e9b957;
+  --yellow-soft:#fff0c9;
+  --red:#c85c68;
+  --red-soft:#f9dfe2;
+  --blue:#79aebc;
+  --blue-soft:#dceef2;
+  --shadow:0 7px 18px rgba(105,52,40,.10);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 15% 5%,rgba(255,255,255,.9),transparent 22%),
+    linear-gradient(180deg,#fff 0,#fff7f8 48%,#fdf1f4 100%);
+  min-height:100vh;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1500px;margin:auto;padding:18px 22px 35px}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;margin-bottom:12px
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:68px;height:68px;border-radius:0;
+  display:block;object-fit:contain;padding:0;
+  background:transparent;box-shadow:none;border:0
+}
+.brand h1{font-size:21px;margin:0;color:var(--brown)}
+.brand h1 .brand-heart{font-size:0.7em;vertical-align:middle;display:inline-block;transform:translateY(-2px)}
+.brand small{color:var(--muted);font-size:12px}
+.month{
+  display:flex;align-items:center;gap:8px;
+  color:var(--pink-dark);font-weight:700;font-size:13px
+}
+.month span{background:#f8e2e8;padding:7px 28px;border-radius:3px}
+.mobile-month{display:none}
+.top-actions{display:flex;gap:8px}
+.icon-btn{
+  border:0;border-radius:12px;width:48px;height:48px;
+  background:#fbe7ec;color:var(--pink-dark);font-size:22px;
+  box-shadow:0 3px 8px rgba(100,50,40,.08)
+}
+.icon-btn.active{background:#e66b91;color:#fff}
+.config-layout{display:grid;gap:14px;padding:16px}
+.config-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.config-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;cursor:pointer}
+.config-header h3{margin:0;font-size:15px;color:var(--brown)}
+.settings-toggle{display:grid;width:30px;height:30px;place-items:center;padding:0;border:0;border-radius:6px;background:#f3e3e6;color:#82435a;font-size:16px;font-weight:900}
+.config-topic-body[hidden]{display:none}
+.config-list{display:grid;gap:10px;max-height:380px;overflow:auto}
+.config-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border:1px solid #f1d9df;border-radius:10px;background:#fff9fb}
+.config-item strong{display:block;color:var(--brown)}
+.config-item small{color:var(--muted)}
+.config-actions{display:flex;gap:8px;flex-wrap:wrap}
+.config-type-amount{width:100px;padding:6px 8px}
+.config-type-unit{width:72px;padding:6px 8px}
+.task-title.completed{text-decoration:line-through;color:var(--muted)}
+.task-checkbox{width:17px;height:17px;accent-color:var(--green);cursor:pointer}
+.task-kind{display:inline-flex;padding:4px 9px;border-radius:20px;background:var(--pink-soft);color:var(--pink-dark);font-size:11px;font-weight:800}
+.task-overdue{color:var(--red);font-weight:800}
+#tarefas .table-wrap{overflow-x:hidden}
+#tarefas table{width:100%;min-width:0;table-layout:fixed}
+#tarefas th,#tarefas td{padding:7px 5px;overflow-wrap:anywhere}
+#tarefas th:first-child,#tarefas td:first-child{width:58px;text-align:center}
+#tarefas th:nth-child(3),#tarefas td:nth-child(3){width:72px}
+#tarefas th:nth-child(4),#tarefas td:nth-child(4){width:105px}
+#tarefas th:nth-child(5),#tarefas td:nth-child(5){width:82px}
+#tarefas .stock-actions{gap:4px;flex-wrap:nowrap}
+#tarefas .stock-actions .btn{min-width:30px;padding:5px}
+
+.nav{
+  display:flex;gap:7px;align-items:center;margin:5px 0 13px;
+  border-bottom:1px solid var(--line);padding-bottom:8px
+}
+.nav button{
+  border:0;background:transparent;color:var(--brown-2);
+  padding:9px 17px;border-radius:9px;font-weight:700;font-size:13px
+}
+.nav button.active{background:#f4c5d2;color:#743149}
+
+.section{display:none}.section.active{display:block}
+.dashboard-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:6px 0 16px
+}
+.card{
+  background:linear-gradient(145deg,#fff,#fff9e9);
+  border:1px solid #ead9b9;border-radius:15px;min-height:92px;
+  padding:13px 14px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:9px;align-content:start
+}
+.card:nth-child(2){background:linear-gradient(145deg,#fff5d7,#ffd986)}
+.card:nth-child(3){background:linear-gradient(145deg,#f3fbfd,#c7e3e9)}
+.card:nth-child(4){background:linear-gradient(145deg,#fff9dc,#ffecae)}
+.card:nth-child(5){background:linear-gradient(145deg,#fff8d9,#e4e9ad)}
+.card:nth-child(6){background:linear-gradient(145deg,#fce7ee,#efb6ca)}
+.card.balance-positive{background:linear-gradient(145deg,#f4faf1,#e5f1e2)}
+.card.balance-negative{background:linear-gradient(145deg,#fff5f5,#f8e2e4)}
+.card .ico{grid-column:1;grid-row:1 / span 3;font-size:29px}
+.card-content{grid-column:2;min-width:0}
+.card label{display:block;font-size:11px;text-transform:uppercase;font-weight:700;color:#744632}
+.card strong{display:block;font-size:22px;margin-top:3px;color:#6d2f1d}
+.card small{display:block;font-size:10px;color:#7c665c}
+.card .subline{margin-top:3px}
+.dashboard-grid .card-content>.order-metric-summary{margin-top:0}
+
+.panel{
+  background:rgba(255,255,255,.86);border:1px solid var(--line);
+  border-radius:12px;box-shadow:var(--shadow);overflow:hidden;margin-top:13px
+}
+.panel-title{
+  padding:11px 14px;text-align:center;font-weight:800;
+  color:#71351f;background:linear-gradient(90deg,#f5c4d2,#fff4f6,#eaa0bb);
+  text-transform:uppercase;font-size:12px
+}
+.toolbar{
+  display:flex;gap:9px;align-items:center;justify-content:space-between;
+  padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap
+}
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+.input,.select{
+  border:1px solid #e8cbd4;background:#fffafa;border-radius:8px;
+  padding:8px 10px;color:var(--text);outline:none
+}
+.input:focus,.select:focus{border-color:var(--pink);box-shadow:0 0 0 3px #fbe2ea}
+.btn{
+  border:0;border-radius:8px;padding:9px 13px;font-weight:800;
+  background:var(--pink);color:white;box-shadow:0 3px 7px rgba(180,65,105,.2)
+}
+.btn.secondary{background:#f3e3e6;color:#82435a}
+.btn.green{background:#78a77b}
+.btn.yellow{background:#d9a83e}
+.btn.small{padding:6px 9px;font-size:11px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{
+  background:#6d351f;color:#fff;text-align:left;padding:8px 9px;
+  border-right:1px solid #9a614c;white-space:nowrap
+}
+td{padding:7px 9px;border-bottom:1px solid #f0d9df;border-right:1px solid #f4e1e5}
+tbody tr:nth-child(even){background:#fae4ea}
+tbody tr:nth-child(odd){background:#fffafb}
+tbody tr:hover{background:#f8d4df}
+.badge{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 8px;
+  border-radius:20px;font-weight:800;font-size:10px
+}
+.badge.ok{background:var(--green-soft);color:#48764d}
+.badge.warn{background:var(--yellow-soft);color:#8c681d}
+.badge.danger{background:var(--red-soft);color:#a33f4a}
+.badge.info{background:var(--blue-soft);color:#447c8a}
+
+.kpis{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px
+}
+.order-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stock-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.order-status-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px;text-align:center}
+.order-status-summary strong{display:block;color:var(--brown);font-size:18px}
+.order-status-summary small{display:block;color:var(--muted);font-size:10px}
+.order-metric-summary{display:flex;align-items:center;justify-content:flex-start;gap:18px;margin-top:8px;text-align:left}
+.order-metric-summary>div{display:flex;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center}
+.order-metric-summary strong{display:block;color:var(--brown);font-size:22px;font-weight:900}
+#pedidos .order-metric-summary strong{font-size:18px}
+#pedidos .order-metric-summary{text-align:center}
+#pedidos .order-metric-summary>div{align-items:center}
+.order-metric-summary small{display:block;color:var(--muted);font-size:10px;font-weight:400}
+.order-cones-summary{justify-self:start;outline:1px solid var(--line);outline-offset:2px;border-radius:6px}
+.kpi{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;
+  box-shadow:var(--shadow)
+}
+.kpi.has-overdue{background:linear-gradient(145deg,#fffafa,#fbeaec)}
+.kpi .title{font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:800}
+.kpi .value{font-size:24px;font-weight:900;color:var(--brown);margin-top:5px}
+.kpi .sub{font-size:11px;color:var(--muted)}
+
+.empty{text-align:center;padding:28px;color:var(--muted)}
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(66,34,27,.38);display:none;
+  align-items:center;justify-content:center;padding:20px;z-index:50
+}
+.modal-backdrop.show{display:flex}
+.modal{
+  width:min(650px,100%);background:#fffaf9;border-radius:17px;
+  box-shadow:0 20px 60px rgba(52,25,18,.25);overflow:hidden
+}
+.modal-head{
+  background:linear-gradient(90deg,#f3bfd0,#fff0f4,#e9a4bb);
+  padding:14px 17px;display:flex;justify-content:space-between;align-items:center
+}
+.modal-head h2{font-size:17px;margin:0;color:#71351f}
+.close{border:0;background:transparent;font-size:22px;color:#71351f}
+.form{padding:17px;display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+.field label{font-size:11px;font-weight:800;color:#744632}
+.field-label{font-size:11px;font-weight:800;color:#744632}
+.field-inline{display:grid;grid-template-columns:1.5fr .7fr;gap:8px;align-items:end}
+.field-inline .field{margin:0}
+.field-compact{padding:8px 10px;border:1px solid #e8cbd4;background:#fffafa;border-radius:8px;color:var(--text);font-weight:700;min-height:38px;display:flex;align-items:center;justify-content:center}
+.order-item-head,.order-item-row{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;align-items:center}
+.order-item-head{margin-bottom:5px}
+.order-item-head label{font-size:11px;font-weight:800;color:#744632}
+.order-item-row{margin-bottom:7px}
+.order-item-quantity{width:100%;min-width:0;text-align:center}
+.btn-add-item{justify-self:start;padding:6px 9px;font-size:11px;margin-top:2px}
+.modal-footer{padding:0 17px 17px;display:flex;justify-content:flex-end;gap:8px}
+
+.order-cards{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px
+}
+.order{
+  background:#fff;border:1px solid #eed6dd;border-radius:10px;padding:10px;
+  box-shadow:0 3px 10px rgba(90,40,30,.06)
+}
+.order.overdue{background:linear-gradient(145deg,#fff5f5,#f8dfe2);border-color:var(--red)}
+.order-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.order h3{margin:0;font-size:13px;color:#71351f}
+.order p{font-size:10px;color:var(--muted);margin:4px 0;overflow-wrap:anywhere}
+.order-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:7px}
+.order-total{font-weight:900;font-size:16px;color:#8c3c59}
+.order-actions{display:flex;gap:5px}
+.order-icon-btn{min-width:30px;padding:4px 7px;font-size:13px;line-height:1.2}
+.order-stage-selector{display:flex;gap:7px;flex-wrap:wrap}
+.order-stage-selector label{display:flex;align-items:center;gap:5px;padding:7px 9px;border:1px solid #eed6dd;border-radius:8px;background:#fff9fb;font-size:11px;font-weight:800;color:#744632}
+.order-stage-selector input{margin:0;accent-color:var(--pink-dark)}
+.order-stage-badges{display:flex;justify-content:flex-end;gap:5px;flex-wrap:wrap;margin:0}
+.buyer-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:12px;padding:10px 16px 14px;background:#fff}
+.buyer-rank{display:flex;width:100%;height:246px;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-width:0;max-width:170px;justify-self:center;align-self:stretch}
+.buyer-rank.place-1{grid-column:2;grid-row:1}
+.buyer-rank.place-2{grid-column:1;grid-row:1}
+.buyer-rank.place-3{grid-column:3;grid-row:1}
+.buyer-avatar{display:block;width:95px;height:95px;border:2px solid #eed6dd;border-radius:50%;object-fit:cover;background:#fbe7ec}
+.buyer-rank.place-1 .buyer-avatar{background:#fff1c9;color:#805c18}
+.buyer-rank.place-3 .buyer-avatar{background:#edf5f2;color:#48764d}
+.buyer-rank.place-2 .rank-avatar{margin-top:24px}
+.buyer-rank.place-3 .rank-avatar{margin-top:32px}
+.rank-avatar{position:relative;display:block;width:95px;height:121px;flex:0 0 auto}
+.rank-avatar .flavor-medal{position:absolute;bottom:0;left:50%;display:grid;width:24px;height:24px;place-items:center;transform:translateX(-50%);font-size:20px;line-height:1}
+.buyer-name{max-width:100%;padding:2px 4px;color:var(--brown);font-size:13px;font-weight:800;text-align:center;overflow-wrap:anywhere}
+.buyer-sales{display:flex;width:100%;min-height:72px;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:9px 5px;border:1px solid #d4577f;border-radius:8px;background:#e66b91;color:#fff;text-align:center}
+.buyer-rank .buyer-sales{margin-top:auto}
+.buyer-rank .buyer-name + .buyer-sales{transform:translateY(-2px)}
+.buyer-rank.place-1 .buyer-sales{min-height:92px;border-color:#b83c68;background:#c84875}
+.buyer-rank.place-3 .buyer-sales{min-height:64px;border-color:#c84470;background:#d95782}
+.buyer-sales strong{max-width:100%;font-size:22px;font-weight:900;color:#fff;overflow-wrap:anywhere}
+.buyer-sales small{font-size:11px;color:rgba(255,255,255,.92)}
+.buyer-empty{width:100%}
+.flavor-podium{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:12px;padding:10px 16px 14px;background:#fff}
+.flavor-rank{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}
+.flavor-rank .buyer-avatar{width:95px;height:95px}
+.flavor-medal{font-size:24px;line-height:1}
+.flavor-rank .buyer-sales{min-height:64px}
+.flavor-rank.place-1 .buyer-sales{min-height:84px;border-color:#b83c68;background:#c84875}
+.flavor-rank.place-2 .buyer-sales{min-height:74px}
+.flavor-rank.place-3 .buyer-sales{min-height:68px}
+#estoque .table-wrap{overflow-x:hidden}
+#estoque .table-wrap{overflow-x:hidden}
+#estoque table{width:100%;min-width:0;table-layout:fixed}
+#estoque th,#estoque td{text-align:center;padding:6px 4px;font-size:10px;white-space:normal;overflow-wrap:anywhere}
+#estoque th:nth-child(1){width:11%}
+#estoque th:nth-child(2){width:12%}
+#estoque th:nth-child(3){width:17%}
+#estoque th:nth-child(4){width:12%}
+#estoque th:nth-child(5){width:10%}
+#estoque th:nth-child(6){width:7%}
+#estoque th:nth-child(7){width:12%}
+#estoque th:nth-child(8){width:10%}
+#estoque th:nth-child(9){width:9%}
+#estoque .stock-actions{display:flex;justify-content:center;gap:5px}
+#estoque td:nth-child(8){padding-left:0;padding-right:0}
+#estoque .stock-finished-cell{padding-left:2px;padding-right:2px}
+#estoque .stock-finished-control{display:flex;flex-direction:column;align-items:center;gap:3px}
+#estoque .stock-finished-control input{width:13px;height:13px;margin:0;accent-color:var(--pink-dark)}
+#estoque .order-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:14px;min-width:14px;padding:1px 0;margin:0;font-size:9px}
+
+.two-col{display:grid;grid-template-columns:1.4fr .8fr;gap:13px}
+.cash-panel-controls{display:flex;justify-content:flex-end;gap:8px;margin-bottom:12px}
+.cash-movements-hidden{display:none}
+.report-month-years{display:grid;gap:5px;max-height:220px;overflow-y:auto}
+.report-month-year{border:1px solid var(--line);border-radius:7px;background:#fff}
+.report-month-year summary{padding:8px 10px;color:var(--brown);font-size:12px;font-weight:800;cursor:pointer}
+.report-month-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:6px;padding:0 7px 7px}
+.report-month-option{display:flex;align-items:center;gap:7px;min-width:0;padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:#fff9fb;color:var(--brown);font-size:11px;font-weight:700}
+.report-month-option input{margin:0;accent-color:var(--pink-dark)}
+#caixa .table-wrap{overflow-x:hidden}
+#caixa table{width:100%;min-width:0;table-layout:fixed}
+#caixa th,#caixa td{padding:6px 4px;font-size:10px;white-space:normal;overflow-wrap:anywhere}
+#caixa th:nth-child(1){width:17%}
+#caixa th:nth-child(2){width:15%}
+#caixa th:nth-child(3){width:20%}
+#caixa th:nth-child(4){width:15%}
+#caixa th:nth-child(5){width:15%}
+#caixa th:nth-child(6){width:18%}
+.cash-row-actions{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin-left:8px;vertical-align:middle}
+.cash-row-actions .cash-edit{background:#f3e3e6;color:#82435a}
+.cash-row-actions .cash-delete{background:#fff0ef;color:#a33f4a}
+.cash-row-actions button{width:20px;height:24px;padding:0;font-size:11px;flex:0 0 auto}
+.cash-value{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#modalBody select[name="unit"] option:first-child{text-transform:capitalize}
+.legend{display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px}
+.dre-statement{padding:18px}
+.dre-period{margin:0 12px 12px;color:var(--muted);font-size:11px}
+.dre-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 12px;border-bottom:1px solid var(--line)}
+.dre-row span{font-size:12px}
+.dre-row strong{font-size:15px;white-space:nowrap}
+.dre-subtotal span,.dre-subtotal strong{font-weight:800}
+.dre-highlight-income{background:#f1f7ed}
+.dre-highlight-expenses{background:#fcf0f0}
+.dre-highlight-net{background:#fff7e5}
+.dre-highlight-income,.dre-highlight-expenses,.dre-highlight-net{border-radius:7px;margin-top:4px}
+.dre-result{margin-top:8px;border-top:2px solid var(--brown);border-bottom:0}
+.dre-result span{font-weight:900}
+.dre-result strong{font-size:20px}
+.dre-note{margin:10px 12px 0;color:var(--muted);font-size:10px;line-height:1.5}
+.cash-positive{color:#4c8956;font-weight:900}.cash-negative{color:#b64d58;font-weight:900}
+.cash-actions{display:flex;justify-content:flex-end;margin-bottom:12px}
+
+@media(max-width:1150px){
+  .dashboard-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:800px){
+  .app{padding:12px}
+  .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  .brand{grid-column:1;grid-row:1}
+  .month{display:none}
+  .top-actions{grid-column:2;grid-row:1;align-self:center}
+  .mobile-month{display:table;margin-top:4px;padding:3px 7px;border-radius:6px;background:#f8e2e8;color:var(--muted);font-size:10px;font-style:italic;text-align:left}
+  .dashboard-grid,.kpis{grid-template-columns:repeat(2,1fr)}
+  .order-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stock-kpis{grid-template-columns:repeat(2,1fr)}
+  .two-col{grid-template-columns:1fr}
+  .table-wrap{overflow-x:auto}
+  table{min-width:900px}
+}
+@media(max-width:500px){
+  .dashboard-grid,.kpis{grid-template-columns:1fr}
+  .order-kpis{grid-template-columns:1fr}
+  .stock-kpis{grid-template-columns:1fr}
+  .buyer-podium{gap:6px;padding:10px 8px 12px}
+  .flavor-podium{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:10px 8px 12px}
+  .buyer-rank{height:199px}
+  .buyer-avatar{width:67px;height:67px}
+  .rank-avatar{width:67px;height:93px}
+  .flavor-rank .rank-avatar{width:95px;height:121px}
+  .buyer-rank.place-2 .rank-avatar{margin-top:16px}
+  .buyer-rank.place-3 .rank-avatar{margin-top:22px}
+  .buyer-name{padding:2px;font-size:11px}
+  .buyer-sales{min-height:60px;padding:7px 3px}
+  .buyer-rank.place-1 .buyer-sales{min-height:72px}
+  .buyer-rank.place-3 .buyer-sales{min-height:58px}
+  .flavor-rank .buyer-sales{min-height:58px}
+  .flavor-rank.place-1 .buyer-sales{min-height:68px}
+  .flavor-rank.place-2 .buyer-sales{min-height:62px}
+  .flavor-rank.place-3 .buyer-sales{min-height:58px}
+  .buyer-sales strong{font-size:18px}
+  .buyer-sales small{font-size:10px}
+  .order-cards{grid-template-columns:1fr}
+  .nav{overflow-x:auto}.nav button{white-space:nowrap}
+  .form{grid-template-columns:1fr}.field.full{grid-column:auto}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <img class="logo" src="logo.png" alt="Logo Doce Bia">
+      <div>
+        <h1>doce<span class="brand-heart">🩷</span>bia</h1>
+        <small>Gestão & Fluxo de Caixa</small>
+        <div class="mobile-month" id="mobileMonthName"></div>
+      </div>
+    </div>
+    <div class="month">PERÍODO: <span id="monthName">SETEMBRO</span></div>
+    <div class="top-actions">
+      <button class="icon-btn" title="Configurações" onclick="openSettings()">⚙️</button>
+      <button class="icon-btn active" title="Novo lançamento" onclick="openQuick()">🏷️</button>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <button class="active" data-section="dashboard">📊 Dashboard</button>
+    <button data-section="estoque">📦 Estoque</button>
+    <button data-section="pedidos">🧁 Pedidos</button>
+    <button data-section="tarefas">📝 Tarefas</button>
+    <button data-section="caixa">💰 Fluxo de Caixa</button>
+  </nav>
+
+  <main>
+    <section id="dashboard" class="section active">
+      <div class="dashboard-grid">
+        <div class="card"><span class="ico">📦</span><div class="card-content"><label>Itens em estoque</label><strong id="dashItems">0</strong><small>Produtos Ativos</small></div></div>
+        <div class="card"><span class="ico">🧁</span><div class="card-content"><label>Pedidos do mês</label><div class="order-metric-summary"><div><strong id="dashOrders">0</strong><small id="dashOrdersLabel">Pedidos</small></div><div><strong id="dashCones">0</strong><small id="dashConesLabel">Cones</small></div></div></div></div>
+        <div class="card"><span class="ico">📈</span><div class="card-content"><label>Total de vendas</label><strong id="dashSales">R$ 0,00</strong><small class="subline" id="dashSalesReceived">Pagamentos Recebidos R$ 0,00</small><small class="subline" id="dashSalesPending">Pagamentos Pendentes R$ 0,00</small></div></div>
+        <div class="card" id="dashBalanceCard"><span class="ico">💗</span><div class="card-content"><label>Saldo do caixa</label><strong id="dashBalance">R$ 0,00</strong><small class="subline" id="dashBalanceExpenses">Saídas R$ 0,00</small><small class="subline" id="dashBalanceReceived">Entradas R$ 0,00</small></div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">RANKING DOS MAIORES COMPRADORES</div>
+        <div id="buyerRanking" class="buyer-podium"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">RANKING DOS SABORES MAIS VENDIDOS</div>
+        <div id="flavorRanking" class="flavor-podium"></div>
+      </div>
+    </section>
+
+    <section id="estoque" class="section">
+      <div class="kpis stock-kpis">
+        <div class="kpi"><div class="title">Produtos ativos</div><div class="value" id="stockCount">0</div><div class="sub">Produtos no estoque</div></div>
+        <div class="kpi"><div class="title">Valor do estoque</div><div class="value" id="stockValue">R$ 0,00</div><div class="sub">Itens em estoque</div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">CONTROLE DE ESTOQUE</div>
+        <div class="toolbar">
+          <div class="filters">
+            <input class="input" id="stockSearch" placeholder="🔎 Produto ou categoria..." oninput="renderStock()">
+            <select class="select" id="stockFilter" onchange="renderStock()"><option value="">Todos os status</option><option value="ok">Normal</option><option value="zero">Sem estoque</option></select>
+          </div>
+          <button class="btn" onclick="openProduct()">+ Cadastrar produto</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Produto</th><th>Tipo</th><th>Especificações</th><th>Marca</th><th>Estoque Entrada</th><th>Unid.</th><th>Custo</th><th>Ações</th><th>Acabou</th></tr></thead>
+            <tbody id="stockTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="pedidos" class="section">
+      <div class="kpis order-kpis">
+        <div class="kpi"><div class="title">Pedidos</div><div class="order-metric-summary"><div><strong id="orderCount">0</strong><small id="orderCountLabel">Pedidos</small></div><div><strong id="orderConeCount">0</strong><small id="orderConeLabel">Cones</small></div></div></div>
+        <div class="kpi"><div class="title">Resumo dos pedidos</div><div class="order-status-summary"><div><strong id="orderDoneCount">0</strong><small>Feitos</small></div><div><strong id="orderPaidCount">0</strong><small>Pagos</small></div><div><strong id="orderDeliveredCount">0</strong><small>Entregues</small></div><div class="order-cones-summary"><strong id="orderMadeConeCount">0</strong><small>Cones feitos</small></div></div></div>
+        <div class="kpi" id="overduePaymentsCard"><div class="title">Pagamentos em atraso</div><div class="order-metric-summary"><div><strong id="orderOverdueCount">0</strong><small>Pedidos</small></div><div><strong id="orderOverdueValue">R$ 0,00</strong><small>Valor</small></div></div></div>
+        <div class="card"><span class="ico">📈</span><div class="card-content"><label>Total de vendas</label><strong id="orderSales">R$ 0,00</strong><small class="subline" id="orderSalesReceived">Pagamentos Recebidos R$ 0,00</small><small class="subline" id="orderSalesPending">Pagamentos Pendentes R$ 0,00</small></div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">PEDIDOS DA DOCERIA</div>
+        <div class="toolbar">
+          <div class="filters">
+            <input class="input" id="orderSearch" placeholder="🔎 Cliente ou pedido..." oninput="renderOrders()">
+            <select class="select" id="orderFilter" onchange="renderOrders()"><option value="">Todos</option><option value="feito">Feito</option><option value="nao_feito">Não feito</option><option value="pago">Pago</option><option value="nao_pago">Não pago</option><option value="entregue">Entregue</option><option value="nao_entregue">Não entregue</option></select>
+          </div>
+          <button class="btn" onclick="openOrder()">+ Novo pedido</button>
+        </div>
+        <div id="orderCards" class="order-cards"></div>
+      </div>
+    </section>
+
+    <section id="tarefas" class="section">
+      <div class="panel">
+        <div class="panel-title">LISTA DE TAREFAS E IDEIAS</div>
+        <div class="toolbar">
+          <div class="filters">
+            <select class="select" id="taskFilter" onchange="renderTasks()">
+              <option value="">Todas</option>
+              <option value="pending">Pendentes</option>
+              <option value="completed">Realizadas</option>
+            </select>
+          </div>
+          <button class="btn" type="button" onclick="openTask()">+ Nova tarefa ou ideia</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Realizado</th><th>Tarefa ou ideia</th><th>Tipo</th><th>Data de conclusão</th><th>Ações</th></tr></thead>
+            <tbody id="taskTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="caixa" class="section">
+      <div class="kpis">
+        <div class="kpi"><div class="title">Entradas</div><div class="value cash-positive" id="cashIn">R$ 0,00</div><div class="sub">Recebimentos</div></div>
+        <div class="kpi"><div class="title">Saídas</div><div class="value cash-negative" id="cashOut">R$ 0,00</div><div class="sub">Despesas</div></div>
+        <div class="kpi"><div class="title">Saldo</div><div class="value" id="cashBalance">R$ 0,00</div><div class="sub">Resultado acumulado</div></div>
+        <div class="kpi"><div class="title">Lançamentos</div><div class="value" id="cashCount">0</div><div class="sub">Movimentações</div></div>
+      </div>
+      <div class="cash-panel-controls">
+        <button class="btn" onclick="openCash()">+ Lançamento</button>
+        <button class="btn secondary" id="toggleCashPanelButton" type="button" aria-label="Mostrar Movimentações" title="Mostrar Movimentações" aria-expanded="false" aria-controls="cashMovementsPanel" onclick="toggleCashPanel()">⌄</button>
+      </div>
+      <div class="panel cash-movements-hidden" id="cashMovementsPanel">
+        <div class="panel-title">MOVIMENTAÇÕES</div>
+        <div class="toolbar">
+          <div class="filters">
+            <input class="input" id="cashSearch" placeholder="🔎 Buscar..." oninput="renderCash()">
+            <select class="select" id="cashFilter" onchange="renderCash()"><option value="">Todos</option><option value="Entrada">Entradas</option><option value="Saída">Saídas</option></select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Data</th><th>Tipo</th><th>Descrição</th><th>Categoria</th><th>Forma</th><th>Valor</th></tr></thead>
+            <tbody id="cashTable"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+          <div class="panel-title">DRE SIMPLIFICADA</div>
+          <div class="dre-statement">
+            <p class="dre-period" id="drePeriod">Regime de caixa</p>
+            <div class="dre-row"><span>Saldo inicial (mês anterior)</span><strong id="dreOpeningBalance">R$ 0,00</strong></div>
+            <div class="dre-row"><span>Entradas do caixa</span><strong class="cash-positive" id="dreCashIncome">R$ 0,00</strong></div>
+            <div class="dre-row"><span>Entradas de pedidos pagos</span><strong class="cash-positive" id="dreOrderIncome">R$ 0,00</strong></div>
+            <div class="dre-row dre-subtotal dre-highlight-income"><span>Total de Entradas</span><strong class="cash-positive" id="cashIn2">R$ 0,00</strong></div>
+            <div class="dre-row"><span>Saídas do caixa</span><strong class="cash-negative" id="dreCashExpenses">R$ 0,00</strong></div>
+            <div class="dre-row"><span>Despesas do estoque</span><strong class="cash-negative" id="dreStockExpenses">R$ 0,00</strong></div>
+            <div class="dre-row dre-subtotal dre-highlight-expenses"><span>Total de Despesas</span><strong class="cash-negative" id="cashOut2">R$ 0,00</strong></div>
+            <div class="dre-row dre-highlight-net"><span>Total de Despesas (-) Ganhos</span><strong id="dreBeforeReturn">R$ 0,00</strong></div>
+            <div class="dre-row"><span id="dreReturnLabel">Retorno ao caixa (40%)</span><strong class="cash-negative" id="dreCashReturn">R$ 0,00</strong></div>
+            <div class="dre-row dre-subtotal dre-highlight-net"><span>Resultado Líquido do Mês</span><strong id="cashBalance2">R$ 0,00</strong></div>
+            <div class="dre-row dre-result"><span>Saldo final (levado ao próximo mês)</span><strong id="dreClosingBalance">R$ 0,00</strong></div>
+            <p class="dre-note">Entradas incluem lançamentos do caixa e pedidos pagos; despesas incluem saídas do caixa e custos cadastrados no estoque.</p>
+            <button class="btn" style="width:100%;margin-top:16px" onclick="exportDrePdf()">📄 Exportar DRE em PDF</button>
+            <button class="btn secondary" style="width:100%;margin-top:8px" onclick="exportData()">☁️ Exportar backup</button>
+          </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="modal" class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-head"><h2 id="modalTitle">Novo lançamento</h2><button class="close" onclick="closeModal()">×</button></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script>
+/* ============================================================*/
+
+const SUPABASE_URL = "https://jsxurjbragxnutqvadyl.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_0m5jb1WEkjJcMk-WxfRd-w_M0mRmo8T";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const KEY="doceGestao_v1";
+const CASH_RETURN_KEY=KEY+"_cash_return_percent";
+const REPORT_MONTH_KEY=KEY+"_report_month";
+const REPORT_MONTHS_KEY=KEY+"_report_months";
+const PRODUCT_TYPES_KEY=KEY+"_product_types";
+const PRODUCT_TYPE_USAGE_KEY=KEY+"_product_type_usage";
+const brl = v => Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const today = () => {
+  const parts=new Intl.DateTimeFormat("en-US",{
+    timeZone:"America/Sao_Paulo",
+    year:"numeric",
+    month:"2-digit",
+    day:"2-digit"
+  }).formatToParts(new Date());
+  const values=Object.fromEntries(parts.filter(part=>part.type!=="literal").map(part=>[part.type,part.value]));
+  return `${values.year}-${values.month}-${values.day}`;
+};
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const isConfigured = () => !SUPABASE_URL.includes("COLE_AQUI") && !SUPABASE_ANON_KEY.includes("COLE_AQUI");
+
+let db = {configProducts:[], products:[], orders:[], cash:[], tasks:[]};
+let loading = true;
+let confirmationAction = null;
+
+function normalizeCashType(value){
+  const raw=String(value ?? "").trim();
+  const normalized=raw.toLowerCase();
+  if(["entrada","entradas","in","receita","recebimento","recebimentos"].includes(normalized)) return "Entrada";
+  if(["saida","saídas","saída","out","despesa","despesas","gasto","gastos"].includes(normalized)) return "Saída";
+  return raw || "Entrada";
+}
+function getCashDescription(row){
+  return String(row?.desc ?? row?.description ?? row?.descricao ?? "").trim();
+}
+function cashRowToLocal(row){
+  return {
+    id: row.id,
+    date: row.date,
+    type: normalizeCashType(row.type),
+    desc: getCashDescription(row),
+    cat: row.cat ?? row.category ?? row.categoria ?? "",
+    method: row.method ?? row.forma ?? "",
+    value: Number(row.value) || 0
+  };
+}
+function cashRowToDb(row){
+  return {
+    id: row.id,
+    date: row.date,
+    type: normalizeCashType(row.type),
+    description: getCashDescription(row),
+    cat: row.cat ?? row.category ?? row.categoria ?? "",
+    method: row.method ?? row.forma ?? "",
+    value: Number(row.value) || 0
+  };
+}
+
+function money(v){return brl(v)}
+function capitalizeName(value){
+  const particles=new Set(["de","da","do"]);
+  return String(value??"").trim().toLocaleLowerCase("pt-BR").replace(/(^|[\s'-])(\p{L}+)/gu,(_,separator,word)=>separator+(particles.has(word)?word:word.charAt(0).toLocaleUpperCase("pt-BR")+word.slice(1)));
+}
+function capitalizeOrderItems(value){
+  return String(value??"").split(/\s*\|\s*/).map(item=>{
+    const match=item.match(/^(\s*\d+\s*x\s*)(.*)$/i);
+    return match?`${match[1]}${capitalizeName(match[2])}`:capitalizeName(item);
+  }).join(" | ");
+}
+function getCashReturnPercent(){const stored=localStorage.getItem(CASH_RETURN_KEY);if(stored===null)return 40;const percent=Number(stored);return Number.isFinite(percent)&&percent>=0&&percent<=100?percent:40}
+function validReportMonth(value){return /^\d{4}-(0[1-9]|1[0-2])$/.test(String(value||""))}
+function getSelectedReportMonths(){
+  const stored=localStorage.getItem(REPORT_MONTHS_KEY);
+  const current=today().slice(0,7);
+  if(stored!==null){
+    try{
+      return [...new Set([...JSON.parse(stored).filter(validReportMonth),current])].sort();
+    }catch{
+      return [current];
+    }
+  }
+  const legacy=localStorage.getItem(REPORT_MONTH_KEY);
+  return [...new Set([validReportMonth(legacy)?legacy:current,current])].sort();
+}
+function getReportMonths(){
+  const selected=getSelectedReportMonths(),current=today().slice(0,7);
+  const available=[current,selected,...db.cash.map(item=>item.date),...db.orders.map(item=>item.date),...db.products.map(item=>item.purchaseDate)]
+    .map(value=>String(value||"").slice(0,7)).filter(value=>/^\d{4}-(0[1-9]|1[0-2])$/.test(value));
+  const first=available.reduce((min,value)=>value<min?value:min),last=available.reduce((max,value)=>value>max?value:max);
+  const [startYear,startMonth]=first.split("-").map(Number),[endYear,endMonth]=last.split("-").map(Number);
+  const startIndex=startYear*12+startMonth-1,endIndex=endYear*12+endMonth-1,months=[];
+  for(let index=startIndex;index<=endIndex;index++) months.push(`${Math.floor(index/12)}-${String(index%12+1).padStart(2,"0")}`);
+  return months.reverse();
+}
+function monthOf(date){return String(date||"").slice(0,7)}
+function setReportMonths(){
+  const selected=[...document.querySelectorAll("#reportMonthOptions input:checked, .report-month-option input:checked")].map(input=>input.value).filter(validReportMonth);
+  selected.push(today().slice(0,7));
+  localStorage.setItem(REPORT_MONTHS_KEY,JSON.stringify([...new Set(selected)].sort()));
+  monthLabel();
+  refreshAll();
+}
+function getProductTypes(){
+  const stored=localStorage.getItem(PRODUCT_TYPES_KEY);
+  let types;
+  if(stored===null) types=db.products.map(product=>product.cat);
+  else{try{types=JSON.parse(stored)}catch{return []}}
+  return [...new Set((Array.isArray(types)?types:[]).map(capitalizeName).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+}
+function addProductType(value){
+  const type=capitalizeName(value);
+  if(!type)return;
+  const types=getProductTypes();
+  if(types.some(item=>item.toLocaleLowerCase("pt-BR")===type.toLocaleLowerCase("pt-BR"))){notify("Esse tipo já está cadastrado.",true);return}
+  localStorage.setItem(PRODUCT_TYPES_KEY,JSON.stringify([...types,type].sort((a,b)=>a.localeCompare(b,"pt-BR"))));
+  openSettings();notify("Tipo cadastrado.");
+}
+function getProductTypeUsage(type){
+  try{
+    const usage=JSON.parse(localStorage.getItem(PRODUCT_TYPE_USAGE_KEY)||"{}");
+    const value=usage[type];
+    if(value===undefined||value===null||value==="")return {quantity:"",unit:"unid"};
+    if(typeof value==="number")return {quantity:Number.isFinite(value)?value:"",unit:"unid"};
+    const quantity=Number(value.quantity);
+    return {quantity:Number.isFinite(quantity)?quantity:"",unit:value.unit==="g"?"g":"unid"};
+  }catch{return {quantity:"",unit:"unid"}}
+}
+function saveProductTypeUsage(index,value,unit){
+  const type=getProductTypes()[index];
+  if(!type)return;
+  const amount=String(value).trim()===""?null:Number(value);
+  if(amount!==null&&(!Number.isFinite(amount)||amount<0)){notify("Informe um valor positivo ou zero.",true);return}
+  let usage={};
+  try{usage=JSON.parse(localStorage.getItem(PRODUCT_TYPE_USAGE_KEY)||"{}")}catch{}
+  if(amount===null)delete usage[type];else usage[type]={quantity:amount,unit:unit==="g"?"g":"unid"};
+  localStorage.setItem(PRODUCT_TYPE_USAGE_KEY,JSON.stringify(usage));
+}
+function removeProductType(index){
+  const types=getProductTypes();
+  if(!types[index])return;
+  const [removedType]=types.splice(index,1);
+  localStorage.setItem(PRODUCT_TYPES_KEY,JSON.stringify(types));
+  let usage={};
+  try{usage=JSON.parse(localStorage.getItem(PRODUCT_TYPE_USAGE_KEY)||"{}")}catch{}
+  delete usage[removedType];
+  localStorage.setItem(PRODUCT_TYPE_USAGE_KEY,JSON.stringify(usage));
+  openSettings();notify("Tipo removido.");
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+function formatDate(d){return d?new Date(d+"T12:00:00").toLocaleDateString("pt-BR"):""}
+function monthLabel(){
+  const months=getSelectedReportMonths();
+  document.getElementById("monthName").textContent=months.length===1
+    ?new Date(`${months[0]}-01T12:00:00`).toLocaleDateString("pt-BR",{month:"long",year:"numeric"}).toUpperCase()
+    :months.length?`${months.length} MESES SELECIONADOS`:"NENHUM MÊS";
+  const mobileLabel=months.length===1
+    ?(()=>{const date=new Date(`${months[0]}-01T12:00:00`),month=date.toLocaleDateString("pt-BR",{month:"short"}).replace(/\./g,"");return `Período: ${month.charAt(0).toUpperCase()+month.slice(1)}/${String(date.getFullYear()).slice(-2)}`})()
+    :months.length?`Período +${months.length-1} ${months.length===2?"Mês":"Meses"}`:"Período: Nenhum mês";
+  document.getElementById("mobileMonthName").textContent=mobileLabel;
+}
+function statusProduct(p){if(p.stock<=0)return ["zero","Sem estoque"];return ["ok","Normal"]}
+function notify(message,error=false){
+  console[error?"error":"log"](message);
+  const old=document.getElementById("dbStatus"); if(old) old.remove();
+  const el=document.createElement("div"); el.id="dbStatus"; el.textContent=message;
+  el.style.cssText=`position:fixed;right:18px;bottom:18px;z-index:100;padding:10px 14px;border-radius:10px;background:${error?'#c85c68':'#72a878'};color:#fff;font-weight:800;font-size:12px;box-shadow:0 8px 25px rgba(0,0,0,.18)`;
+  document.body.appendChild(el); setTimeout(()=>el.remove(),3500);
+}
+
+async function selectTable(table){
+  const {data,error}=await sb.from(table).select("*");
+  if(error) throw error; return data||[];
+}
+async function loadDb(){
+  if(!isConfigured()){
+    notify("Configure SUPABASE_URL e SUPABASE_ANON_KEY no index.html.",true);
+    loading=false; refreshAll(); return;
+  }
+  try{
+    const [configProducts,products,orders,cash]=await Promise.all([
+      selectTable("config_products"),selectTable("products"),selectTable("orders"),selectTable("cash")
+    ]);
+    db.configProducts=configProducts.map(x=>({name:capitalizeName(x.name),price:Number(x.price)||0,month:x.month||today().slice(0,7),id:x.id}));
+    db.products=products.map(x=>({...x,name:capitalizeName(x.name),cat:capitalizeName(x.cat),brand:capitalizeName(x.brand),stock:Number(x.stock)||0,cost:Number(x.cost)||0,price:Number(x.price)||0,min:Number(x.min??1),purchaseDate:x.purchase_date||"",finished:Boolean(x.finished)}));
+    db.orders=orders.map(x=>({id:x.id,date:x.date,client:capitalizeName(x.client),items:capitalizeOrderItems(x.items),total:Number(x.total)||0,payment:x.payment||"",steps:{feito:Boolean(x.feito),pago:Boolean(x.pago),entregue:Boolean(x.entregue)}}));
+    db.cash=cash.map(cashRowToLocal);
+    try{
+      const tasks=await selectTable("tasks");
+      db.tasks=tasks.map(x=>({id:x.id,title:String(x.title||""),kind:x.kind==="Ideia"?"Ideia":"Tarefa",dueDate:x.due_date||"",completed:Boolean(x.completed)}));
+    }catch(error){
+      notify(`Não foi possível carregar tarefas. Execute supabase-rls.sql no Supabase: ${error.message||error}`,true);
+    }
+    try{await migrateLegacyLocalStorageIfNeeded()}catch(error){notify("Erro ao migrar dados antigos: "+(error.message||error),true)}
+    loading=false; refreshAll();
+  }catch(error){
+    loading=false; notify("Erro ao carregar o banco: "+(error.message||error),true); refreshAll();
+  }
+}
+
+async function migrateLegacyLocalStorageIfNeeded(){
+  const raw=localStorage.getItem(KEY); if(!raw || localStorage.getItem(KEY+"_supabase_migrated")) return;
+  let old; try{old=JSON.parse(raw)}catch{return}
+  if(!old || !Array.isArray(old.configProducts) && !Array.isArray(old.products) && !Array.isArray(old.orders) && !Array.isArray(old.cash)) return;
+  const empty=!db.products.length&&!db.orders.length&&!db.cash.length&&!db.configProducts.length;
+  if(!empty) return;
+  const config=(old.configProducts||[]).map(item=>typeof item==="string"?{id:uid(),name:capitalizeName(item),price:0,month:today().slice(0,7)}:{id:item.id||uid(),name:capitalizeName(item.name),price:Number(item.price)||0,month:item.month||today().slice(0,7)});
+  const products=(old.products||[]).map(p=>({id:p.id||uid(),name:capitalizeName(p.name),cat:capitalizeName(p.cat),brand:capitalizeName(p.brand),spec:p.spec||"",stock:Number(p.stock)||0,unit:p.unit||"unid",cost:Number(p.cost)||0,price:Number(p.price)||0,min:Number(p.min??1),purchase_date:p.purchaseDate||null,finished:Boolean(p.finished)}));
+  const orders=(old.orders||[]).map(o=>({id:o.id||uid(),date:o.date||today(),client:capitalizeName(o.client),items:capitalizeOrderItems(o.items),total:Number(o.total)||0,payment:o.payment||"",feito:Boolean(o.steps?.feito ?? (["Pronto","Entregue"].includes(o.status))),pago:Boolean(o.steps?.pago ?? (o.status==="Pago")),entregue:Boolean(o.steps?.entregue ?? (o.status==="Entregue"))}));
+  const cash=(old.cash||[]).map(c=>({id:c.id||uid(),date:c.date||today(),type:normalizeCashType(c.type||"Entrada"),desc:c.desc||c.description||c.descricao||"",cat:c.cat||"",method:c.method||"",value:Number(c.value)||0}));
+  const results=await Promise.all([
+    config.length?sb.from("config_products").insert(config):Promise.resolve({error:null}),
+    products.length?sb.from("products").insert(products):Promise.resolve({error:null}),
+    orders.length?sb.from("orders").insert(orders):Promise.resolve({error:null}),
+    cash.length?sb.from("cash").insert(cash):Promise.resolve({error:null})
+  ]);
+  const failed=results.find(r=>r.error); if(failed?.error) throw failed.error;
+  localStorage.setItem(KEY+"_supabase_migrated","1");
+  const [configProducts,products2,orders2,cash2]=await Promise.all([selectTable("config_products"),selectTable("products"),selectTable("orders"),selectTable("cash")]);
+  db.configProducts=configProducts.map(x=>({id:x.id,name:capitalizeName(x.name),price:Number(x.price)||0,month:x.month}));
+  db.products=products2.map(x=>({...x,name:capitalizeName(x.name),cat:capitalizeName(x.cat),brand:capitalizeName(x.brand),stock:Number(x.stock)||0,cost:Number(x.cost)||0,price:Number(x.price)||0,min:Number(x.min??1),purchaseDate:x.purchase_date||"",finished:Boolean(x.finished)}));
+  db.orders=orders2.map(x=>({id:x.id,date:x.date,client:capitalizeName(x.client),items:capitalizeOrderItems(x.items),total:Number(x.total)||0,payment:x.payment||"",steps:{feito:Boolean(x.feito),pago:Boolean(x.pago),entregue:Boolean(x.entregue)}}));
+  db.cash=cash2.map(cashRowToLocal);
+  notify("Dados antigos do navegador migrados para o Supabase.");
+}
+
+async function saveRow(table,row){const {error}=await sb.from(table).upsert(row,{onConflict:"id"});if(error)throw error}
+async function removeRow(table,id){const {error}=await sb.from(table).delete().eq("id",id);if(error)throw error}
+async function save(){refreshAll()}
+function refreshAll(){renderDashboard();renderStock();renderOrders();renderCash();renderTasks()}
+
+function getMonthlyCashSummary(month){
+  const cashRows=db.cash.filter(item=>monthOf(item.date)===month);
+  const orders=db.orders.filter(order=>monthOf(order.date)===month);
+  const paidOrders=orders.filter(order=>order.steps.pago);
+  const products=db.products.filter(product=>monthOf(product.purchaseDate)===month);
+  const cashIncome=cashRows.filter(item=>normalizeCashType(item.type)==="Entrada").reduce((sum,item)=>sum+(Number(item.value)||0),0);
+  const cashExpenses=cashRows.filter(item=>normalizeCashType(item.type)==="Saída").reduce((sum,item)=>sum+(Number(item.value)||0),0);
+  const orderIncome=paidOrders.reduce((sum,order)=>sum+(Number(order.total)||0),0);
+  const stockExpenses=products.reduce((sum,product)=>sum+(Number(product.cost)||0),0);
+  const totalIncome=cashIncome+orderIncome,totalExpenses=cashExpenses+stockExpenses;
+  const returnPercent=getCashReturnPercent(),cashReturn=orderIncome*returnPercent/100;
+  return {cashRows,orders,paidOrders,products,cashIncome,cashExpenses,orderIncome,stockExpenses,totalIncome,totalExpenses,cashReturn,monthlyResult:totalIncome-totalExpenses-cashReturn,movementCount:cashRows.length+paidOrders.length+products.filter(product=>(Number(product.cost)||0)>0).length};
+}
+function getConsolidatedCashSummary(months){
+  const summaries=months.map(getMonthlyCashSummary);
+  const combined={cashRows:[],orders:[],paidOrders:[],products:[],cashIncome:0,cashExpenses:0,orderIncome:0,stockExpenses:0,totalIncome:0,totalExpenses:0,cashReturn:0,monthlyResult:0,movementCount:0};
+  summaries.forEach(summary=>{
+    combined.cashRows.push(...summary.cashRows);combined.orders.push(...summary.orders);combined.paidOrders.push(...summary.paidOrders);combined.products.push(...summary.products);
+    ["cashIncome","cashExpenses","orderIncome","stockExpenses","totalIncome","totalExpenses","cashReturn","monthlyResult","movementCount"].forEach(key=>combined[key]+=summary[key]);
+  });
+  return combined;
+}
+function getOpeningCashBalance(month){
+  const previousCash=db.cash.filter(item=>monthOf(item.date)<month);
+  const previousIncome=previousCash.filter(item=>normalizeCashType(item.type)==="Entrada").reduce((sum,item)=>sum+(Number(item.value)||0),0)
+    +db.orders.filter(order=>monthOf(order.date)<month&&order.steps.pago).reduce((sum,order)=>sum+(Number(order.total)||0),0);
+  const previousSales=db.orders.filter(order=>monthOf(order.date)<month&&order.steps.pago).reduce((sum,order)=>sum+(Number(order.total)||0),0);
+  const previousExpenses=previousCash.filter(item=>normalizeCashType(item.type)==="Saída").reduce((sum,item)=>sum+(Number(item.value)||0),0)
+    +db.products.filter(product=>monthOf(product.purchaseDate)<month).reduce((sum,product)=>sum+(Number(product.cost)||0),0);
+  return previousIncome-previousExpenses-previousSales*getCashReturnPercent()/100;
+}
+function getDashboardCashBalance(months){
+  if(!months.length) return 0;
+  const firstMonth=months[0];
+  const previousCash=db.cash.filter(item=>monthOf(item.date)<firstMonth);
+  const previousIncome=previousCash.filter(item=>normalizeCashType(item.type)==="Entrada").reduce((sum,item)=>sum+(Number(item.value)||0),0)
+    +db.orders.filter(order=>monthOf(order.date)<firstMonth&&order.steps.pago).reduce((sum,order)=>sum+(Number(order.total)||0),0);
+  const previousExpenses=previousCash.filter(item=>normalizeCashType(item.type)==="Saída").reduce((sum,item)=>sum+(Number(item.value)||0),0)
+    +db.products.filter(product=>monthOf(product.purchaseDate)<firstMonth).reduce((sum,product)=>sum+(Number(product.cost)||0),0);
+  const selectedCash=db.cash.filter(item=>months.includes(monthOf(item.date)));
+  const selectedIncome=selectedCash.filter(item=>normalizeCashType(item.type)==="Entrada").reduce((sum,item)=>sum+(Number(item.value)||0),0)
+    +db.orders.filter(order=>months.includes(monthOf(order.date))&&order.steps.pago).reduce((sum,order)=>sum+(Number(order.total)||0),0);
+  const selectedExpenses=selectedCash.filter(item=>normalizeCashType(item.type)==="Saída").reduce((sum,item)=>sum+(Number(item.value)||0),0)
+    +db.products.filter(product=>months.includes(monthOf(product.purchaseDate))).reduce((sum,product)=>sum+(Number(product.cost)||0),0);
+  return previousIncome-previousExpenses+selectedIncome-selectedExpenses;
+}
+
+function renderDashboard(){
+  const months=getSelectedReportMonths(),summary=getConsolidatedCashSummary(months);
+  const received=summary.paidOrders.reduce((sum,order)=>sum+(Number(order.total)||0),0);
+  const sales=summary.orders.reduce((sum,order)=>sum+(Number(order.total)||0),0);
+  const pending=summary.orders.filter(order=>!order.steps.pago).reduce((sum,order)=>sum+(Number(order.total)||0),0);
+  const balance=getDashboardCashBalance(months);
+  const coneCount=countOrderCones(summary.orders);
+  document.getElementById("dashItems").textContent=db.products.filter(p=>!p.finished).length;
+  document.getElementById("dashOrders").textContent=summary.orders.length;
+  document.getElementById("dashOrdersLabel").textContent=summary.orders.length===1?"Pedido":"Pedidos";
+  document.getElementById("dashCones").textContent=coneCount;
+  document.getElementById("dashConesLabel").textContent=coneCount===1?"Cone":"Cones";
+  document.getElementById("dashSales").textContent=money(sales);
+  document.getElementById("dashSalesReceived").textContent=`Pagamentos Recebidos ${money(received)}`;
+  document.getElementById("dashSalesPending").textContent=`Pagamentos Pendentes ${money(pending)}`;
+  document.getElementById("dashBalance").textContent=money(balance);
+  const balanceCard=document.getElementById("dashBalanceCard");
+  balanceCard.classList.toggle("balance-negative",balance<0);
+  balanceCard.classList.toggle("balance-positive",balance>=0);
+  document.getElementById("dashBalanceExpenses").textContent=`Saídas ${money(summary.totalExpenses)}`;
+  document.getElementById("dashBalanceReceived").textContent=`Entradas ${money(summary.totalIncome)}`;
+  renderBuyerRanking(summary.orders);renderFlavorRanking(summary.orders);
+}
+function renderBuyerRanking(orders){
+  const buyers=new Map(); orders.forEach(order=>{const name=String(order.client||"").trim();if(!name)return;const key=name.toLowerCase();const buyer=buyers.get(key)||{name,orders:0,total:0};buyer.orders++;buyer.total+=Number(order.total)||0;buyers.set(key,buyer)});
+  const ranking=[...buyers.values()].sort((a,b)=>b.total-a.total||b.orders-a.orders).slice(0,3);
+  if(!ranking.length){document.getElementById("buyerRanking").innerHTML='<div class="empty buyer-empty">Nenhum comprador encontrado.</div>';return}
+  document.getElementById("buyerRanking").innerHTML=ranking.map((buyer,index)=>{const place=index+1,medal=place===1?"🥇":place===2?"🥈":"🥉";return `<article class="buyer-rank place-${place}"><div class="rank-avatar"><img class="buyer-avatar" src="img${place}.png" alt="Imagem do ${place}º lugar" loading="lazy"><span class="flavor-medal">${medal}</span></div><div class="buyer-name" title="${esc(buyer.name)}">${esc(buyer.name)}</div><div class="buyer-sales"><strong>${money(buyer.total)}</strong><small>${buyer.orders} ${buyer.orders===1?"Pedido":"Pedidos"}</small></div></article>`}).join("");
+}
+function renderFlavorRanking(orders){
+  const flavors=[{name:"Brigadeiro",pattern:/\bbrigadeiros?\b/,quantity:0},{name:"Beijinho",pattern:/\bbeijinhos?\b/,quantity:0},{name:"Casadinho",pattern:/\bcasadinhos?\b/,quantity:0},{name:"Doce de Leite",pattern:/\bdoce\s+de\s+leite\b/,quantity:0}];
+  orders.forEach(order=>String(order.items||"").split(/\s*[|+]\s*/).forEach(item=>{const m=item.match(/^\s*(\d+)\s*x?\s*/i),q=m?Number(m[1]):1,n=item.toLocaleLowerCase("pt-BR");flavors.forEach(f=>{if(f.pattern.test(n))f.quantity+=q})}));
+  const medals=["🥇","🥈","🥉","🏅"];document.getElementById("flavorRanking").innerHTML=[...flavors].sort((a,b)=>b.quantity-a.quantity).map((flavor,index)=>{const place=index+1;return `<article class="flavor-rank place-${place}"><div class="rank-avatar"><img class="buyer-avatar" src="img${place}${place}.png" alt="Imagem do ${place}º lugar no ranking de sabores" loading="lazy"><span class="flavor-medal">${medals[index]}</span></div><div class="buyer-name">${esc(flavor.name)}</div><div class="buyer-sales"><strong>${flavor.quantity}</strong><small>${flavor.quantity===1?"unidade vendida":"Feitos"}</small></div></article>`}).join("");
+}
+function renderStock(){
+  const q=(document.getElementById("stockSearch")?.value||"").toLowerCase(),filter=document.getElementById("stockFilter")?.value||"";
+  const rows=db.products.filter(p=>{const [cls]=statusProduct(p);return (p.name+" "+p.cat+" "+p.spec+" "+p.brand).toLowerCase().includes(q)&&(!filter||cls===filter)});
+  const activeProducts=db.products.filter(p=>!p.finished);document.getElementById("stockCount").textContent=activeProducts.length;document.getElementById("stockValue").textContent=money(activeProducts.reduce((sum,p)=>sum+Math.round((Number(p.cost)||0)*100),0)/100);
+  document.getElementById("stockTable").innerHTML=rows.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.cat||"")}</td><td>${esc(p.spec)}</td><td>${esc(p.brand)}</td><td><b>${p.stock}</b></td><td>${esc(p.unit==="unid"?"Unid.":p.unit)}</td><td>${money(p.cost)}</td><td><div class="stock-actions"><button class="btn small secondary order-icon-btn" aria-label="Editar produto" title="Editar produto" onclick="openProduct('${p.id}')">✎</button><button class="btn small order-icon-btn" aria-label="Excluir produto" title="Excluir produto" onclick="deleteProduct('${p.id}')">🗑</button></div></td><td class="stock-finished-cell"><div class="stock-finished-control"><input type="checkbox" ${p.finished?"checked":""} aria-label="Marcar ${esc(p.name)} como acabou" onchange="toggleProductFinished('${p.id}',this.checked)"></div></td></tr>`).join("")||`<tr><td colspan="9" class="empty">Nenhum produto encontrado.</td></tr>`;
+}
+async function toggleProductFinished(id,finished){const p=db.products.find(x=>x.id===id);if(!p)return;p.finished=finished;try{await saveRow("products",{id:p.id,name:p.name,cat:p.cat||"",brand:p.brand||"",spec:p.spec||"",stock:p.stock,unit:p.unit,cost:p.cost,price:p.price||0,min:p.min,purchase_date:p.purchaseDate||null,finished});save()}catch(e){notify("Erro ao atualizar produto: "+e.message,true)}}
+
+function countOrderCones(orders){return orders.reduce((total,order)=>total+String(order.items||"").split(/\s*[|+]\s*/).reduce((sum,item)=>{if(!item.trim())return sum;const quantity=item.match(/^\s*(\d+)\s*x?\s*/i);return sum+(quantity?Number(quantity[1]):1)},0),0)}
+function renderOrders(){
+  const q=(document.getElementById("orderSearch")?.value||"").toLowerCase(),filter=document.getElementById("orderFilter")?.value||"";
+  const selectedMonths=new Set(getSelectedReportMonths());
+  const monthOrders=db.orders.filter(order=>selectedMonths.has(monthOf(order.date)));
+  const status=filter.startsWith("nao_")?filter.slice(4):filter,expected=!filter.startsWith("nao_");
+  const rows=monthOrders.filter(o=>(o.client+" "+o.items).toLowerCase().includes(q)&&(!filter||Boolean(o.steps[status])===expected)).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+  const received=monthOrders.filter(o=>o.steps.pago).reduce((s,o)=>s+o.total,0),toReceive=monthOrders.filter(o=>!o.steps.pago).reduce((s,o)=>s+o.total,0);
+  const overdue=monthOrders.filter(o=>!o.steps.pago&&o.payment&&o.payment<today()),overdueValue=overdue.reduce((sum,o)=>sum+(Number(o.total)||0),0),sales=monthOrders.reduce((sum,o)=>sum+(Number(o.total)||0),0);
+  const coneCount=countOrderCones(monthOrders),madeConeCount=countOrderCones(monthOrders.filter(o=>o.steps.feito));
+  document.getElementById("overduePaymentsCard").classList.toggle("has-overdue",overdue.length>0);
+  document.getElementById("orderCount").textContent=monthOrders.length;document.getElementById("orderCountLabel").textContent=monthOrders.length===1?"Pedido":"Pedidos";document.getElementById("orderConeCount").textContent=coneCount;document.getElementById("orderConeLabel").textContent=coneCount===1?"Cone":"Cones";document.getElementById("orderDoneCount").textContent=monthOrders.filter(o=>o.steps.feito).length;document.getElementById("orderPaidCount").textContent=monthOrders.filter(o=>o.steps.pago).length;document.getElementById("orderDeliveredCount").textContent=monthOrders.filter(o=>o.steps.entregue).length;document.getElementById("orderMadeConeCount").textContent=madeConeCount;document.getElementById("orderOverdueCount").textContent=overdue.length;document.getElementById("orderOverdueValue").textContent=money(overdueValue);
+  document.getElementById("orderSales").textContent=money(sales);document.getElementById("orderSalesReceived").textContent=`Pagamentos Recebidos ${money(received)}`;document.getElementById("orderSalesPending").textContent=`Pagamentos Pendentes ${money(toReceive)}`;
+  document.getElementById("orderCards").innerHTML=rows.map(o=>{const steps=[["Feito",o.steps.feito],["Pago",o.steps.pago],["Entregue",o.steps.entregue]],isOverdue=!o.steps.pago&&o.payment&&o.payment<today();return `<article class="order${isOverdue?" overdue":""}"><div class="order-top"><h3>👤 ${esc(o.client)}</h3><div class="order-stage-badges">${steps.map(([label,done])=>`<span class="badge ${done?"ok":"warn"}">${done?"✓":"○"} ${label}</span>`).join("")}</div></div><p>📅 ${formatDate(o.date)}</p><p>🧁 ${esc(o.items)}</p><div class="order-footer"><div class="order-total">${money(o.total)}</div><div class="order-actions"><button class="btn small secondary order-icon-btn" aria-label="Editar pedido" title="Editar pedido" onclick="openOrder('${o.id}')">✎</button><button class="btn small order-icon-btn" aria-label="Excluir pedido" title="Excluir pedido" onclick="deleteOrder('${o.id}')">🗑</button></div></div></article>`}).join("")||`<div class="empty">Nenhum pedido encontrado.</div>`;
+}
+function renderCash(){
+  const months=getSelectedReportMonths(),summary=getConsolidatedCashSummary(months),openingBalance=months.length?getOpeningCashBalance(months[0]):0;
+  const {cashIncome,cashExpenses,orderIncome,stockExpenses,totalIncome,totalExpenses,cashReturn,monthlyResult,movementCount}=summary;
+  const preReturn=totalIncome-totalExpenses,closingBalance=openingBalance+monthlyResult;
+  const returnPercent=getCashReturnPercent();
+  const cashBalanceEl=document.getElementById("cashBalance");
+  cashBalanceEl.textContent=money(closingBalance);cashBalanceEl.classList.toggle("cash-positive",closingBalance>=0);cashBalanceEl.classList.toggle("cash-negative",closingBalance<0);
+  document.getElementById("cashIn").textContent=money(totalIncome);document.getElementById("cashIn").classList.toggle("cash-positive",totalIncome>=0);document.getElementById("cashOut").textContent=money(totalExpenses);document.getElementById("cashOut").classList.toggle("cash-negative",totalExpenses>0);
+  document.getElementById("cashCount").textContent=movementCount;
+  document.getElementById("drePeriod").textContent=`${months.length?months.map(month=>new Date(`${month}-01T12:00:00`).toLocaleDateString("pt-BR",{month:"long",year:"numeric"})).join(", "):"Nenhum mês selecionado"} · Regime de caixa`;
+  document.getElementById("dreOpeningBalance").textContent=money(openingBalance);
+  document.getElementById("dreCashIncome").textContent=money(cashIncome);document.getElementById("dreOrderIncome").textContent=money(orderIncome);document.getElementById("cashIn2").textContent=money(totalIncome);
+  document.getElementById("dreCashExpenses").textContent=money(cashExpenses);document.getElementById("dreStockExpenses").textContent=money(stockExpenses);document.getElementById("cashOut2").textContent=money(totalExpenses);
+  document.getElementById("dreBeforeReturn").textContent=money(preReturn);document.getElementById("dreReturnLabel").textContent=`Retorno ao caixa sobre vendas pagas (${returnPercent}%)`;document.getElementById("dreCashReturn").textContent=money(cashReturn);
+  const result=document.getElementById("cashBalance2");result.textContent=money(monthlyResult);result.classList.toggle("cash-positive",monthlyResult>=0);result.classList.toggle("cash-negative",monthlyResult<0);
+  const closing=document.getElementById("dreClosingBalance");closing.textContent=money(closingBalance);closing.classList.toggle("cash-positive",closingBalance>=0);closing.classList.toggle("cash-negative",closingBalance<0);
+
+  const q=(document.getElementById("cashSearch")?.value||"").toLowerCase();
+  const filter=document.getElementById("cashFilter")?.value||"";
+  const selectedMonths=new Set(months);
+  const rows=summary.cashRows.filter(c=>selectedMonths.has(monthOf(c.date))&&(String(c.desc||"")+" "+String(c.cat||"")+" "+String(c.method||"")).toLowerCase().includes(q)&&(!filter||normalizeCashType(c.type)===filter)).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+  document.getElementById("cashTable").innerHTML=rows.map(c=>`<tr><td>${formatDate(c.date)}</td><td><span class="badge ${normalizeCashType(c.type)==="Entrada"?"ok":"warn"}">${normalizeCashType(c.type)}</span></td><td>${esc(c.desc||"")}</td><td>${esc(c.cat||"")}</td><td>${esc(c.method||"")}</td><td><div class="cash-value"><span>${money(c.value)}</span><div class="cash-row-actions"><button class="btn small cash-edit" type="button" aria-label="Editar lançamento" title="Editar lançamento" onclick="openCash('${c.id}')">✎</button><button class="btn small cash-delete" type="button" aria-label="Excluir lançamento" title="Excluir lançamento" onclick="deleteCash('${c.id}')">🗑</button></div></div></td></tr>`).join("")||`<tr><td colspan="6" class="empty">Nenhuma movimentação encontrada.</td></tr>`;
+}
+
+function toggleCashPanel(){
+  const panel=document.getElementById("cashMovementsPanel");
+  const button=document.getElementById("toggleCashPanelButton");
+  if(!panel||!button) return;
+  const isOpen=panel.classList.contains("cash-movements-hidden");
+  panel.classList.toggle("cash-movements-hidden",!isOpen);
+  button.setAttribute("aria-expanded",String(isOpen));
+  button.setAttribute("aria-label",isOpen?"Ocultar Movimentações":"Mostrar Movimentações");
+  button.title=isOpen?"Ocultar Movimentações":"Mostrar Movimentações";
+  button.textContent=isOpen?"⌃":"⌄";
+}
+
+function openModal(title,body){document.getElementById("modalTitle").textContent=title;document.getElementById("modalBody").innerHTML=body;document.getElementById("modal").classList.add("show")}
+function closeModal(){confirmationAction=null;document.getElementById("modal").classList.remove("show")}
+function askConfirmation(title,message,buttonText,action){
+  confirmationAction=action;
+  openModal(title,`<div role="alertdialog" aria-modal="true" aria-labelledby="modalTitle"><div style="padding:18px 17px">${message}</div><div class="modal-footer"><button type="button" class="btn secondary" onclick="closeModal()">Cancelar</button><button type="button" class="btn" style="background:var(--red)" onclick="runConfirmation()">${esc(buttonText)}</button></div></div>`);
+}
+async function runConfirmation(){const action=confirmationAction;closeModal();if(action)await action()}
+
+function openProduct(id){
+  const p=db.products.find(x=>x.id===id)||{id:"",name:"",cat:"",brand:"",spec:"",stock:0,unit:"unid",cost:0,price:0,min:1,purchaseDate:today()};
+  const types=getProductTypes();
+  if(p.cat&&!types.includes(p.cat)) types.unshift(p.cat);
+  const typeOptions=types.map(type=>`<option value="${esc(type)}" ${type===p.cat?"selected":""}>${esc(type)}</option>`).join("");
+  openModal(id?"Editar produto":"Novo produto",`<form class="form" onsubmit="saveProduct(event,'${id||""}')"><div class="field"><label>Produto</label><input class="input" name="name" required value="${esc(p.name)}"></div><div class="field"><label>Tipo</label><select class="select" name="type"><option value="">Selecione um tipo</option>${typeOptions}</select></div><div class="field full"><label>Especificação</label><input class="input" name="spec" value="${esc(p.spec)}" placeholder="Ex.: Pacote 1kg / 250ml / Unidade"></div><div class="field"><label>Marca</label><input class="input" name="brand" value="${esc(p.brand)}" placeholder="Marca do produto"></div><div class="field"><label>Quantidade</label><input class="input" name="stock" type="number" step="1" required value="${Math.round(Number(p.stock)||0)}"></div><div class="field"><label>Data da compra do estoque</label><input class="input" name="purchaseDate" type="date" value="${esc(p.purchaseDate)}"></div><div class="field"><label>Unidade</label><select class="select" name="unit"><option ${p.unit==="unid"?"selected":""}>unid</option><option ${p.unit==="kg"?"selected":""}>kg</option><option ${p.unit==="g"?"selected":""}>g</option><option ${p.unit==="L"?"selected":""}>L</option><option ${p.unit==="cx"?"selected":""}>cx</option></select></div><div class="field"><label>Custo</label><input class="input" name="cost" type="number" step="0.01" value="${p.cost}"></div><div class="modal-footer field full"><button type="button" class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn">Salvar produto</button></div></form>`)
+}
+async function saveProduct(e,id){e.preventDefault();const f=new FormData(e.target),existing=db.products.find(p=>p.id===id),obj={id:id||uid(),name:capitalizeName(f.get("name")),cat:capitalizeName(f.get("type")),brand:capitalizeName(f.get("brand")),spec:f.get("spec"),stock:Math.round(Number(f.get("stock"))||0),purchase_date:f.get("purchaseDate")||null,unit:f.get("unit"),cost:+f.get("cost")||0,price:existing?.price||0,min:existing?.min??1,finished:existing?.finished??false};try{await saveRow("products",obj);const local={...obj,purchaseDate:obj.purchase_date||""};if(id)db.products=db.products.map(p=>p.id===id?local:p);else db.products.push(local);closeModal();save();notify("Produto salvo.")}catch(e){notify("Erro ao salvar produto: "+e.message,true)}}
+async function deleteProduct(id){const product=db.products.find(item=>item.id===id);if(!product)return;askConfirmation("Excluir produto",`Tem certeza de que deseja excluir <b>${esc(product.name)}</b>?`,"Excluir produto",async()=>{try{await removeRow("products",id);db.products=db.products.filter(item=>item.id!==id);save();notify("Produto excluído.")}catch(e){notify("Erro ao excluir produto: "+e.message,true)}})}
+
+function openOrder(id){
+  const o=db.orders.find(x=>x.id===id)||{id:"",date:today(),client:"",items:"",total:0,steps:{feito:true,pago:false,entregue:false}};
+  const orderRows=o.items?String(o.items).split(" | ").map(item=>{const m=item.match(/^\s*(\d+)\s*x\s*(.*)$/i);return {quantity:m?m[1]:1,name:m?m[2].trim():item.trim()}}):[{quantity:1,name:""}];
+  openModal(id?"Editar pedido":"Novo pedido",`<form class="form" onsubmit="saveOrder(event,'${id||""}')"><div class="field"><label>Data</label><input class="input" type="date" name="date" value="${o.date}" required></div><div class="field"><label>Cliente</label><input class="input" name="client" value="${esc(o.client)}" required></div><div class="field full"><div class="order-item-head"><label>Qntd Itens</label><label>Item do pedido</label></div><div id="orderItemRows"></div><button type="button" class="btn secondary btn-add-item" onclick="addOrderItemRow()">Adicionar mais itens</button></div><div class="field full"><label>Esteira de status</label><div class="order-stage-selector"><label><input type="checkbox" name="feito" ${o.steps.feito?"checked":""}> Feito</label><label><input type="checkbox" name="pago" onchange="toggleOrderPaymentDate(this.checked)" ${o.steps.pago?"checked":""}> Pago</label><label><input type="checkbox" name="entregue" ${o.steps.entregue?"checked":""}> Entregue</label></div></div><div class="field" id="orderPaymentDate" style="display:${o.steps.pago?"none":"flex"}"><label>Data de pagamento</label><input class="input" type="date" name="payment" value="${esc(o.payment||"")}"></div><div class="field"><label>Total do pedido</label><input class="input" type="number" step="0.01" name="total" value="${Number(o.total||0).toFixed(2)}" readonly></div><div class="modal-footer field full"><button type="button" class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn">Salvar pedido</button></div></form>`);
+  orderRows.forEach(row=>addOrderItemRow(row.quantity,row.name));updateOrderTotal();
+}
+function toggleOrderPaymentDate(paid){const field=document.getElementById("orderPaymentDate");if(field)field.style.display=paid?"none":"flex"}
+window.addOrderItemRow=function(quantity=1,selectedName=""){
+  const container=document.getElementById("orderItemRows");if(!container)return;const products=Array.isArray(db.configProducts)?db.configProducts:[];const options=products.map(item=>`<option value="${esc(item.name)}" ${item.name===selectedName?"selected":""}>${esc(item.name)}</option>`).join("");const legacyOption=selectedName&&!products.some(item=>item.name===selectedName)?`<option value="${esc(selectedName)}" selected>${esc(selectedName)}</option>`:"";const row=document.createElement("div");row.className="order-item-row";row.innerHTML=`<input class="input order-item-quantity" type="number" min="1" step="1" value="${esc(quantity)}" aria-label="Qntd Itens" oninput="updateOrderTotal()"><select class="select" aria-label="Item do pedido" onchange="updateOrderTotal()"><option value="">Selecione um produto</option>${options}${legacyOption}</select>`;container.appendChild(row);updateOrderTotal()
+};
+window.updateOrderTotal=function(){const total=[...document.querySelectorAll("#orderItemRows .order-item-row")].reduce((sum,row)=>{const q=Math.max(1,Number(row.querySelector("input").value)||1),name=row.querySelector("select").value,product=db.configProducts.find(item=>item.name===name);return sum+q*(product?Number(product.price)||0:0)},0);const input=document.querySelector('#modalBody input[name="total"]');if(input)input.value=total.toFixed(2)};
+async function saveOrder(e,id){
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const itemsRaw=[...document.querySelectorAll("#orderItemRows .order-item-row")].map(row=>{
+    const q=Math.max(1,parseInt(row.querySelector("input").value,10)||1);
+    const name=row.querySelector("select").value;
+    return name?`${q}x ${name}`:"";
+  }).filter(Boolean).join(" | ");
+  if(!itemsRaw){
+    notify("Selecione pelo menos um item do pedido.",true);
+    document.querySelector("#orderItemRows select")?.focus();
+    return;
+  }
+  const obj={id:id||uid(),date:f.get("date"),client:capitalizeName(f.get("client")),items:itemsRaw,total:+f.get("total")||0,payment:f.get("payment")||"",feito:f.has("feito"),pago:f.has("pago"),entregue:f.has("entregue")};
+  const submit=e.submitter;
+  if(submit)submit.disabled=true;
+  try{
+    await saveRow("orders",obj);
+    const local={id:obj.id,date:obj.date,client:obj.client,items:obj.items,total:obj.total,payment:obj.payment,steps:{feito:obj.feito,pago:obj.pago,entregue:obj.entregue}};
+    if(id)db.orders=db.orders.map(o=>o.id===id?local:o);
+    else db.orders.push(local);
+    closeModal();save();notify("Pedido salvo.");
+  }catch(error){
+    if(submit)submit.disabled=false;
+    notify("Erro ao salvar pedido: "+(error.message||error),true);
+  }
+}
+async function deleteOrder(id){
+  const order=db.orders.find(item=>item.id===id);if(!order)return;
+  askConfirmation("Excluir pedido",`Excluir o pedido de <b>${esc(order.client)}</b>?`,"Excluir pedido",async()=>{
+    try{await removeRow("orders",id);db.orders=db.orders.filter(item=>item.id!==id);save();notify("Pedido excluído.")}
+    catch(e){notify("Erro ao excluir pedido: "+e.message,true)}
+  });
+}
+
+function openCash(id){
+  const entry=db.cash.find(item=>item.id===id)||{id:"",date:today(),type:"Entrada",desc:"",cat:"Vendas",method:"Pix",value:0};
+  const typeValue=normalizeCashType(entry.type||"Entrada");
+  openModal(id?"Editar lançamento":"Novo lançamento",`<form class="form" onsubmit="saveCash(event,'${id||""}')"><div class="field"><label>Data</label><input class="input" type="date" name="date" value="${entry.date||today()}" required></div><div class="field"><label>Tipo</label><select class="select" name="type"><option ${typeValue==="Entrada"?"selected": ""}>Entrada</option><option ${typeValue==="Saída"?"selected": ""}>Saída</option></select></div><div class="field full"><label>Descrição</label><input class="input" name="desc" value="${esc(entry.desc||"")}" required placeholder="Ex.: Venda de doces / Compra de ingredientes"></div><div class="field"><label>Categoria</label><input class="input" name="cat" value="${esc(entry.cat||"Vendas")}" required></div><div class="field"><label>Forma de pagamento</label><select class="select" name="method"><option ${entry.method==="Pix"?"selected": ""}>Pix</option><option ${entry.method==="Dinheiro"?"selected": ""}>Dinheiro</option><option ${entry.method==="Cartão"?"selected": ""}>Cartão</option><option ${entry.method==="Transferência"?"selected": ""}>Transferência</option><option ${entry.method==="Boleto"?"selected": ""}>Boleto</option></select></div><div class="field"><label>Valor</label><input class="input" type="number" step="0.01" name="value" value="${Number(entry.value||0).toFixed(2)}" required></div><div class="modal-footer field full"><button type="button" class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn">Salvar lançamento</button></div></form>`)
+}
+async function saveCash(e,id=""){
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const obj={id:id||uid(),date:f.get("date"),type:normalizeCashType(f.get("type")),desc:String(f.get("desc")||""),cat:f.get("cat"),method:f.get("method"),value:+f.get("value")||0};
+  const payload=cashRowToDb(obj);
+  try{
+    await saveRow("cash",payload);
+    if(id){db.cash=db.cash.map(item=>item.id===id?obj:item)}else{db.cash.push(obj)}
+    closeModal();
+    save();
+    notify("Lançamento salvo.");
+  }catch(e){
+    notify("Erro ao salvar lançamento: "+e.message,true);
+  }
+}
+async function deleteCash(id){
+  const entry=db.cash.find(item=>item.id===id); if(!entry)return;
+  try{
+    await removeRow("cash",id);
+    db.cash=db.cash.filter(item=>item.id!==id);
+    save();
+    notify("Lançamento excluído.");
+  }catch(e){
+    notify("Erro ao excluir lançamento: "+e.message,true);
+  }
+}
+function renderTasks(){
+  const filter=document.getElementById("taskFilter")?.value||"";
+  const tasks=[...(db.tasks||[])].filter(task=>!filter||(filter==="completed"?task.completed:!task.completed))
+    .sort((a,b)=>Number(a.completed)-Number(b.completed)||String(a.dueDate).localeCompare(String(b.dueDate))||a.title.localeCompare(b.title,"pt-BR"));
+  document.getElementById("taskTable").innerHTML=tasks.map(task=>{
+    const overdue=!task.completed&&task.dueDate&&task.dueDate<today();
+    return `<tr><td><input class="task-checkbox" type="checkbox" ${task.completed?"checked":""} aria-label="Marcar ${esc(task.title)} como realizado" onchange="toggleTaskCompleted('${task.id}',this.checked)"></td><td><span class="task-title ${task.completed?"completed":""}">${esc(task.title)}</span></td><td><span class="task-kind">${task.kind}</span></td><td class="${overdue?"task-overdue":""}">${formatDate(task.dueDate)}${overdue?" · Atrasada":""}</td><td><div class="stock-actions"><button class="btn small secondary order-icon-btn" type="button" aria-label="Editar tarefa" title="Editar" onclick="openTask('${task.id}')">✎</button><button class="btn small order-icon-btn" type="button" aria-label="Excluir tarefa" title="Excluir" onclick="deleteTask('${task.id}')">🗑</button></div></td></tr>`;
+  }).join("")||`<tr><td colspan="5" class="empty">Nenhuma tarefa ou ideia cadastrada.</td></tr>`;
+}
+function openTask(id=""){
+  const task=db.tasks.find(item=>item.id===id)||{title:"",kind:"Tarefa",dueDate:today(),completed:false};
+  openModal(id?"Editar tarefa ou ideia":"Nova tarefa ou ideia",`<form class="form" onsubmit="saveTask(event,'${id}')"><div class="field full"><label for="taskTitle">Tarefa ou ideia</label><input class="input" id="taskTitle" name="title" maxlength="200" value="${esc(task.title)}" required></div><div class="field"><label for="taskKind">Tipo</label><select class="select" id="taskKind" name="kind"><option ${task.kind==="Tarefa"?"selected":""}>Tarefa</option><option ${task.kind==="Ideia"?"selected":""}>Ideia</option></select></div><div class="field"><label for="taskDueDate">Data de conclusão</label><input class="input" id="taskDueDate" name="dueDate" type="date" value="${esc(task.dueDate)}" required></div><div class="modal-footer field full"><button type="button" class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn" type="submit">Salvar</button></div></form>`);
+}
+async function saveTask(event,id){
+  event.preventDefault();
+  const form=new FormData(event.currentTarget),existing=db.tasks.find(task=>task.id===id);
+  const task={id:id||uid(),title:String(form.get("title")||"").trim(),kind:form.get("kind")==="Ideia"?"Ideia":"Tarefa",dueDate:String(form.get("dueDate")||""),completed:existing?.completed||false};
+  try{
+    await saveRow("tasks",{id:task.id,title:task.title,kind:task.kind,due_date:task.dueDate,completed:task.completed});
+    if(id)db.tasks=db.tasks.map(item=>item.id===id?task:item);else db.tasks.push(task);
+    closeModal();save();notify("Tarefa salva.");
+  }catch(error){notify("Erro ao salvar tarefa: "+error.message,true)}
+}
+async function toggleTaskCompleted(id,completed){
+  const task=db.tasks.find(item=>item.id===id);if(!task)return;
+  const previous=task.completed;task.completed=completed;renderTasks();
+  try{await saveRow("tasks",{id:task.id,title:task.title,kind:task.kind,due_date:task.dueDate,completed});notify(completed?"Tarefa marcada como realizada.":"Tarefa marcada como pendente.")}
+  catch(error){task.completed=previous;renderTasks();notify("Erro ao atualizar tarefa: "+error.message,true)}
+}
+function deleteTask(id){
+  const task=db.tasks.find(item=>item.id===id);if(!task)return;
+  askConfirmation("Excluir tarefa",`Excluir <b>${esc(task.title)}</b>?`,"Excluir",async()=>{
+    try{await removeRow("tasks",id);db.tasks=db.tasks.filter(item=>item.id!==id);save();notify("Tarefa excluída.")}
+    catch(error){notify("Erro ao excluir tarefa: "+error.message,true)}
+  });
+}
+function openQuick(){openModal("O que deseja cadastrar?",`<div style="padding:18px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px"><button class="btn" onclick="closeModal();openProduct()">📦<br>Novo produto</button><button class="btn" onclick="closeModal();openOrder()">🧁<br>Novo pedido</button></div>`)}
+
+async function addConfigProduct(name,price,monthFilter="all"){
+  const value=capitalizeName(name);if(!value)return;const month=monthFilter&&monthFilter!=="all"?monthFilter:today().slice(0,7);if(db.configProducts.some(item=>item.name===value&&item.month===month))return;const row={id:uid(),name:value,price:Number(price)||0,month};try{await saveRow("config_products",row);db.configProducts.push(row);openSettings(monthFilter);notify("Produto de pedido adicionado.")}catch(e){notify("Erro ao adicionar produto: "+e.message,true)}}
+async function saveConfigProductPrice(index,price){const product=db.configProducts[index];if(!product)return;product.price=Math.max(0,Number(price)||0);try{await saveRow("config_products",product);refreshAll();notify("Preço atualizado.")}catch(e){notify("Erro ao atualizar preço: "+e.message,true)}}
+async function removeConfigProduct(index,monthFilter="all"){const product=db.configProducts[index];if(!product)return;try{await removeRow("config_products",product.id);db.configProducts=db.configProducts.filter(item=>item.id!==product.id);openSettings(monthFilter);notify("Produto removido.")}catch(e){notify("Erro ao remover produto: "+e.message,true)}}
+function toggleSettingsTopic(id){
+  const content=document.getElementById(id),button=document.querySelector(`button[aria-controls="${id}"]`);
+  if(!content||!button)return;
+  const expanded=!content.hidden;
+  content.hidden=expanded;
+  button.setAttribute("aria-expanded",String(!expanded));
+  button.setAttribute("aria-label",`${expanded?"Mostrar":"Ocultar"} ${button.dataset.topic}`);
+  button.title=button.getAttribute("aria-label");
+  button.textContent=expanded?"⌄":"⌃";
+}
+function openSettings(monthFilter="all"){
+  const reportMonths=getReportMonths(),selectedReportMonths=new Set(getSelectedReportMonths());
+  const reportMonthsByYear=new Map();
+  reportMonths.forEach(month=>{const year=month.slice(0,4);if(!reportMonthsByYear.has(year))reportMonthsByYear.set(year,[]);reportMonthsByYear.get(year).push(month)});
+  const monthName=month=>new Date(Number(month.slice(0,4)),Number(month.slice(5,7))-1,1).toLocaleDateString("pt-BR",{month:"long"});
+  const visible=(db.configProducts||[]).map((item,index)=>({...item,index}));
+  const productTypes=getProductTypes();
+  openModal("Configurações",`<div class="config-layout">
+    <div class="config-panel">
+      <div class="config-header" onclick="toggleSettingsTopic('settingsReturnContent')"><h3>Retorno ao Caixa</h3><button class="settings-toggle" type="button" data-topic="Retorno ao Caixa" aria-label="Mostrar Retorno ao Caixa" title="Mostrar Retorno ao Caixa" aria-expanded="false" aria-controls="settingsReturnContent">⌄</button></div>
+      <div id="settingsReturnContent" class="config-topic-body" hidden>
+        <form onsubmit="event.preventDefault();saveCashReturnPercent(this.returnPercent.value,'${monthFilter}')" style="display:flex;align-items:end;gap:8px;flex-wrap:wrap">
+          <div class="field" style="flex:1;min-width:180px"><label for="cashReturnPercent">Percentual destinado ao caixa (%)</label><input class="input" id="cashReturnPercent" name="returnPercent" type="number" min="0" max="100" step="0.01" value="${getCashReturnPercent()}" required></div>
+          <button class="btn small" type="submit">Salvar</button>
+        </form>
+      </div>
+    </div>
+    <div class="config-panel">
+      <div class="config-header" onclick="toggleSettingsTopic('settingsMonthsContent')"><h3>Meses Incluídos nos Relatórios</h3><button class="settings-toggle" type="button" data-topic="Meses incluídos nos relatórios" aria-label="Mostrar Meses incluídos nos relatórios" title="Mostrar Meses incluídos nos relatórios" aria-expanded="false" aria-controls="settingsMonthsContent">⌄</button></div>
+      <div id="settingsMonthsContent" class="config-topic-body" hidden><div id="reportMonthOptions" class="report-month-years">${[...reportMonthsByYear].map(([year,yearMonths],index)=>`<details class="report-month-year" ${index===0?"open":""}><summary>${year}</summary><div class="report-month-options">${yearMonths.map(month=>`<label class="report-month-option"><input type="checkbox" value="${month}" ${selectedReportMonths.has(month)?"checked":""} onchange="setReportMonths()">${monthName(month)}</label>`).join("")}</div></details>`).join("")}</div></div>
+    </div>
+    <div class="config-panel">
+      <div class="config-header" onclick="toggleSettingsTopic('settingsProductsContent')"><h3>Produtos Cadastrados</h3><button class="settings-toggle" type="button" data-topic="Produtos Cadastrados" aria-label="Mostrar Produtos Cadastrados" title="Mostrar Produtos Cadastrados" aria-expanded="false" aria-controls="settingsProductsContent">⌄</button></div>
+      <div id="settingsProductsContent" class="config-topic-body" hidden>
+        <form onsubmit="event.preventDefault();addConfigProduct(this.name.value,this.price.value);this.reset();" style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"><input class="input" name="name" placeholder="Ex.: Cone Doce de Leite" style="flex:1;min-width:180px"><input class="input" name="price" type="number" min="0" step="0.01" placeholder="Preço R$" aria-label="Preço do produto" style="width:115px"><button class="btn small" type="submit">+ Adicionar</button></form>
+        <div class="config-list">${visible.length?visible.map(item=>`<div class="config-item"><div><strong>${esc(item.name)}</strong></div><div class="config-actions"><input class="input" type="number" min="0" step="0.01" value="${Number(item.price)||0}" aria-label="Preço de ${esc(item.name)}" onchange="saveConfigProductPrice(${item.index},this.value)" style="width:105px;padding:6px 8px"><button class="btn small" onclick="removeConfigProduct(${item.index})">Excluir</button></div></div>`).join(""): `<div class="empty">Nenhum produto cadastrado.</div>`}</div>
+      </div>
+    </div>
+    <div class="config-panel">
+      <div class="config-header" onclick="toggleSettingsTopic('settingsTypesContent')"><h3>Tipos Cadastrados</h3><button class="settings-toggle" type="button" data-topic="Tipos Cadastrados" aria-label="Mostrar Tipos Cadastrados" title="Mostrar Tipos Cadastrados" aria-expanded="false" aria-controls="settingsTypesContent">⌄</button></div>
+      <div id="settingsTypesContent" class="config-topic-body" hidden>
+        <form onsubmit="event.preventDefault();addProductType(this.elements.type.value);this.reset();" style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"><input class="input" name="type" placeholder="Ex.: Ingrediente, embalagem" required style="flex:1;min-width:180px"><button class="btn small" type="submit">+ Adicionar tipo</button></form>
+        <div class="config-list">${productTypes.length?productTypes.map((type,index)=>{const usage=getProductTypeUsage(type);return `<div class="config-item"><div><strong>${esc(type)}</strong><small>Quantidade média usada por produção</small></div><div class="config-actions"><input class="input config-type-amount" type="number" min="0" step="0.01" placeholder="0" value="${usage.quantity}" aria-label="Quantidade média usada por produção para ${esc(type)}" onchange="saveProductTypeUsage(${index},this.value,this.nextElementSibling.value)"><select class="select config-type-unit" aria-label="Unidade de consumo para ${esc(type)}" onchange="saveProductTypeUsage(${index},this.previousElementSibling.value,this.value)"><option value="unid" ${usage.unit==="unid"?"selected":""}>Unid.</option><option value="g" ${usage.unit==="g"?"selected":""}>g</option></select><button class="btn small" type="button" onclick="removeProductType(${index})">Excluir</button></div></div>`}).join(""): `<div class="empty">Nenhum tipo cadastrado.</div>`}</div>
+      </div>
+    </div>
+  </div>`)
+}
+function saveCashReturnPercent(value,monthFilter="all"){
+  const percent=Number(value);
+  if(!Number.isFinite(percent)||percent<0||percent>100){notify("Informe um percentual entre 0 e 100.",true);return}
+  localStorage.setItem(CASH_RETURN_KEY,String(percent));renderCash();openSettings(monthFilter);notify("Percentual de retorno ao caixa salvo.")
+}
+async function exportDrePdf(){
+  const JsPdf=window.jspdf?.jsPDF;
+  if(!JsPdf){notify("Não foi possível carregar a biblioteca para gerar o PDF.",true);return}
+  const logo=document.querySelector(".logo");
+  try{await logo.decode()}catch{}
+  if(!logo?.naturalWidth){notify("Não foi possível carregar o logo para o PDF.",true);return}
+  const pdf=new JsPdf(),pageWidth=pdf.internal.pageSize.getWidth(),margin=20,logoMaxWidth=58,logoMaxHeight=48;
+  const logoScale=Math.min(logoMaxWidth/logo.naturalWidth,logoMaxHeight/logo.naturalHeight),logoWidth=logo.naturalWidth*logoScale,logoHeight=logo.naturalHeight*logoScale;
+  pdf.setFillColor(248,223,232);pdf.rect(0,0,pageWidth,8,"F");pdf.addImage(logo,"PNG",(pageWidth-logoWidth)/2,16,logoWidth,logoHeight);
+  const titleY=16+logoHeight+10;
+  pdf.setFont("helvetica","bold");pdf.setFontSize(18);pdf.setTextColor(113,53,31);pdf.text("DRE SIMPLIFICADA",pageWidth/2,titleY,{align:"center"});
+  pdf.setFont("helvetica","normal");pdf.setFontSize(10);pdf.setTextColor(124,102,92);pdf.text("Valores acumulados - regime de caixa",pageWidth/2,titleY+8,{align:"center"});pdf.text(`Emitido em ${formatDate(today())}`,pageWidth/2,titleY+14,{align:"center"});
+  const dividerY=titleY+21;pdf.setDrawColor(230,200,208);pdf.setLineWidth(.5);pdf.line(margin,dividerY,pageWidth-margin,dividerY);
+  const rows=[...document.querySelectorAll("#caixa .dre-row")].map(row=>{const amount=row.querySelector("strong");return {label:row.querySelector("span").textContent,value:amount.textContent,total:row.classList.contains("dre-result"),subtotal:row.classList.contains("dre-subtotal"),color:amount.classList.contains("cash-positive")?[76,137,86]:amount.classList.contains("cash-negative")?[182,77,88]:[79,48,39]}});
+  rows.forEach((row,index)=>{const y=dividerY+14+index*13;if(row.total){pdf.setFillColor(250,239,242);pdf.roundedRect(margin,y-8,pageWidth-margin*2,13,2,2,"F")}pdf.setFont("helvetica",row.total||row.subtotal?"bold":"normal");pdf.setFontSize(row.total?12:11);pdf.setTextColor(79,48,39);pdf.text(row.label,margin+4,y);pdf.setTextColor(...row.color);pdf.text(row.value,pageWidth-margin-4,y,{align:"right"})});
+  pdf.setFont("helvetica","normal");pdf.setFontSize(9);pdf.setTextColor(152,123,112);pdf.text("Doce Bia - Gestão & Fluxo de Caixa",pageWidth/2,280,{align:"center"});
+  pdf.save(`DRE-Simplificada-${today()}.pdf`)
+}
+function exportData(){const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="backup-doce-gestao.json";a.click();URL.revokeObjectURL(a.href)}
+
+document.querySelectorAll(".nav button").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));btn.classList.add("active");document.getElementById(btn.dataset.section).classList.add("active");refreshAll()}));
+monthLabel();refreshAll();loadDb();
+</script>
+</body>
+</html>
